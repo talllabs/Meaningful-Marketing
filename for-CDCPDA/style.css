@@ -71,19 +71,16 @@ h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;letter-spacing:0}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .more{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
-/* Home hero */
-.hero{position:relative;color:#fff;background:var(--forest-deep)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,51,34,.94) 0%,rgba(23,51,34,.8) 42%,rgba(23,51,34,.2) 100%)}
-.hero .wrap{position:relative;z-index:1;padding:110px 0 124px}
-.hero-text{max-width:590px}
+/* Home hero: text on solid green, photo beside it (no text over faces) */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--forest-deep);color:#fff}
+.hero-text{align-self:center;padding:88px 56px 88px max(24px,calc((100vw - 1180px) / 2))}
 .hero h1{color:#fff}
-.hero p{font-size:1.2rem;color:#e8f0eb;margin-top:18px}
+.hero p{font-size:1.2rem;color:#e8f0eb;margin-top:18px;max-width:34em}
 .hero .spark{margin-bottom:18px;width:28px;height:28px}
+.hero-photo img{width:100%;height:100%;min-height:500px;object-fit:cover;object-position:center 40%}
 
 /* Quick links */
-.quick{background:var(--cream-light);padding:0 0 60px}
-.quick .grid{transform:translateY(-48px);margin-bottom:-48px;position:relative;z-index:2}
+.quick{background:var(--cream-light);padding:56px 0 60px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--forest);padding:28px 26px;display:flex;flex-direction:column}
 .grid .card:nth-child(2){border-top-color:var(--green)}
@@ -168,8 +165,9 @@ h3{font-size:1.12rem;font-weight:700;margin-bottom:8px;letter-spacing:0}
   .utility .addr{display:none}
   .nav a{padding:8px 9px;font-size:.85rem}
   .nav a.donate{margin-left:0}
-  .hero .wrap{padding:64px 0 100px}
-  .hero::after{background:rgba(23,51,34,.84)}
+  .hero{grid-template-columns:1fr}
+  .hero-text{padding:48px 16px 44px}
+  .hero-photo img{min-height:0;aspect-ratio:4/3;height:auto}
   .grid,.split,.gallery,.facts .wrap,.footer-grid{grid-template-columns:1fr}
   .facts .wrap>div+div{border-left:0;border-top:1px solid #b9d3c7;padding-top:20px}
   .section{padding:54px 0}
