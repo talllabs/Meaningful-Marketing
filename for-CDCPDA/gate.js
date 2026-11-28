@@ -13,16 +13,16 @@
   style.textContent =
     'html.cdcpda-locked body > *:not(#cdcpdaGate){display:none !important;}' +
     '#cdcpdaGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;' +
-      'background:#e9e3d9;font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;}' +
-    '#cdcpdaGate form{width:100%;max-width:400px;text-align:center;background:#fff;border-radius:8px;padding:40px 32px;box-shadow:0 20px 50px rgba(74,25,19,.14);border-top:6px solid #c5573b;}' +
+      'background:#ece7de;font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif;}' +
+    '#cdcpdaGate form{width:100%;max-width:400px;text-align:center;background:#fff;border-radius:8px;padding:40px 32px;box-shadow:0 20px 50px rgba(23,51,34,.14);border-top:6px solid #2d5a3a;}' +
     '#cdcpdaGate img{width:170px;height:auto;margin:0 auto 20px;display:block;}' +
-    '#cdcpdaGate h1{margin:0 0 8px;font:600 24px/1.2 "Source Serif 4",Georgia,serif;color:#4a1913;}' +
-    '#cdcpdaGate p{margin:0 0 20px;color:#6b5d56;font-size:16px;line-height:1.5;}' +
-    '#cdcpdaGate input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:4px;border:1px solid #ddd4c6;font:inherit;font-size:16px;margin-bottom:14px;}' +
+    '#cdcpdaGate h1{margin:0 0 8px;font:800 24px/1.2 Montserrat,"Helvetica Neue",Arial,sans-serif;color:#173322;}' +
+    '#cdcpdaGate p{margin:0 0 20px;color:#5d6a63;font-size:16px;line-height:1.5;}' +
+    '#cdcpdaGate input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:4px;border:1px solid #dcd8cf;font:inherit;font-size:16px;margin-bottom:14px;}' +
     '#cdcpdaGate input:focus{outline:2px solid #e3a64f;border-color:transparent;}' +
-    '#cdcpdaGate button{width:100%;padding:14px;border:0;border-radius:4px;background:#a9462d;color:#fff;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;}' +
-    '#cdcpdaGate button:hover{background:#4a1913;}' +
-    '#cdcpdaGate .err{display:none;color:#a9462d;font-size:14px;margin:-6px 0 14px;}';
+    '#cdcpdaGate button{width:100%;padding:14px;border:0;border-radius:4px;background:#2d5a3a;color:#fff;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;}' +
+    '#cdcpdaGate button:hover{background:#173322;}' +
+    '#cdcpdaGate .err{display:none;color:#b3261e;font-size:14px;margin:-6px 0 14px;}';
   document.head.appendChild(style);
 
   function mount() {
@@ -30,7 +30,7 @@
     gate.id = 'cdcpdaGate';
     gate.innerHTML =
       '<form autocomplete="off">' +
-      '<img src="/for-CDCPDA/assets/logo-brown.png" alt="CDCPDA">' +
+      '<img src="/for-CDCPDA/assets/logo-green.png" alt="CDCPDA">' +
       '<h1>Website mockup</h1>' +
       '<p>Prepared by Meaningful Marketing. Please enter the password to continue.</p>' +
       '<input type="password" placeholder="Password" aria-label="Password">' +
