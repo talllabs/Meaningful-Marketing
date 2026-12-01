@@ -2907,11 +2907,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .cs__need-give { grid-template-columns: 1fr; }
 }
 
-/* --- CS04: move visual to bottom on mobile --- */
+/* --- CS05 (Webster): move visual to bottom on mobile --- */
 @media (max-width: 900px) {
-  #cs04 .cs__grid { display: flex; flex-direction: column; }
-  #cs04 .cs__info { order: 1; }
-  #cs04 .cs__visual { order: 2; }
+  #cs05 .cs__grid { display: flex; flex-direction: column; }
+  #cs05 .cs__info { order: 1; }
+  #cs05 .cs__visual { order: 2; }
 }
 
 /* --- AI SECTION: mobile — hide header image, show full image below CTA --- */
@@ -3528,3 +3528,92 @@ select:focus-visible,
   .ticker-inner { animation: none; }
   .reveal-up { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* --- CS04: Twiga concierge mock (Infinite Safari brand colors) --- */
+.twiga-mock {
+  max-width: 440px;
+  margin-inline: auto;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,.18);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.twiga-mock__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  background: linear-gradient(90deg, #c9a37a, #b8956c);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.twiga-mock__icon {
+  width: 20px;
+  height: 16px;
+  background: #fff;
+  border-radius: 3px;
+  position: relative;
+  flex-shrink: 0;
+}
+.twiga-mock__icon::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  bottom: -5px;
+  border: 3px solid transparent;
+  border-top-color: #fff;
+  border-left-color: #fff;
+}
+.twiga-mock__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.twiga-msg {
+  max-width: 86%;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.twiga-msg p { margin: 0; }
+.twiga-msg__who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+.twiga-msg__who img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.twiga-msg__giraffe {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f3e7d7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.twiga-msg--alan  { background: #4a3131; color: #fff; align-self: flex-start; }
+.twiga-msg--alan u { color: #d9b48a; }
+.twiga-msg--bella { background: #f7f8fa; color: #333; border: 1px solid #e6e8ec; align-self: flex-end; }
+.twiga-msg--twiga { background: #f3e7d7; color: #3d2b1f; align-self: flex-start; }
+.twiga-mock__btn {
+  text-align: center;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  color: #fff;
+}
+.twiga-mock__btn--tan   { background: linear-gradient(90deg, #c9a37a, #b8956c); margin-top: 4px; }
+.twiga-mock__btn--brown { background: #4a3131; margin-top: -4px; }
