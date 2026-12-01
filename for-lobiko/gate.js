@@ -31,7 +31,7 @@
     gate.innerHTML =
       '<form autocomplete="off">' +
       '<img src="/for-lobiko/images/lobiko-logo.webp" alt="The Lobiko Initiative">' +
-      '<h1>Homepage concepts for Lobiko</h1>' +
+      '<h1>Website concept for Lobiko</h1>' +
       '<p>Prepared by Meaningful Marketing. Please enter the password to continue.</p>' +
       '<input type="password" placeholder="Password" aria-label="Password">' +
       '<p class="err" role="alert">That password isn’t quite right. Please try again.</p>' +
