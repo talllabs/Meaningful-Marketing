@@ -160,6 +160,31 @@
   },
   "redirects": [
     {
+      "source": "/for-lobiko",
+      "destination": "/for-lobiko/design-2/",
+      "permanent": false
+    },
+    {
+      "source": "/for-lobiko/",
+      "destination": "/for-lobiko/design-2/",
+      "permanent": false
+    },
+    {
+      "source": "/for-lobiko/index.html",
+      "destination": "/for-lobiko/design-2/",
+      "permanent": false
+    },
+    {
+      "source": "/for-lobiko/design-:n(1|3|4)",
+      "destination": "/for-lobiko/design-2/",
+      "permanent": false
+    },
+    {
+      "source": "/for-lobiko/design-:n(1|3|4)/:path*",
+      "destination": "/for-lobiko/design-2/",
+      "permanent": false
+    },
+    {
       "source": "/robots.txt",
       "has": [
         {
