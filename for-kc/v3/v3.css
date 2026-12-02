@@ -159,7 +159,7 @@ a:hover .icon-roll svg + svg, button:hover .icon-roll svg + svg { transform: non
 .drag-btn { all: unset; cursor: pointer; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--navy); color: var(--navy); transition: background .2s, color .2s; }
 .drag-btn:hover, .drag-btn:focus-visible { background: var(--navy); color: #fff; }
 .drag-btn svg { width: 26px; height: 14px; }
-.drag-btn[data-dir="-1"] svg { transform: scaleX(-1); }
+.drag-btn[data-dir="-1"] svg, .drag-btn[data-step="-1"] svg { transform: scaleX(-1); }
 
 /* ---------- 14. Category switcher ---------- */
 .switcher { position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s, transform .4s; }
@@ -186,3 +186,78 @@ a:hover .icon-roll svg + svg, button:hover .icon-roll svg + svg { transform: non
 
 /* Screen-reader text for the split letters */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Project popup (film + details) ---------- */
+.modal { padding: clamp(10px, 3vw, 40px); background: rgba(10, 18, 32, .82); backdrop-filter: blur(6px); }
+.modal-card { position: relative; width: min(1320px, 100%); max-height: calc(100vh - 2 * clamp(10px, 3vw, 40px)); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--paper); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.45); transform: translateY(30px) scale(.96); opacity: 0; transition: transform .5s cubic-bezier(.2,.9,.2,1.1), opacity .3s; }
+.modal.open .modal-card { transform: none; opacity: 1; }
+.modal-film { background: #000; display: grid; place-items: center; }
+.modal .player { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.modal-side { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: clamp(22px, 3vw, 36px); }
+.modal-info { flex: 1; }
+.modal .close { all: unset; cursor: pointer; position: absolute; z-index: 3; top: 12px; right: 12px; padding: 8px 14px; border-radius: 30px; background: var(--navy); color: #fff; font-weight: 600; font-size: .9rem; }
+.modal .close:hover, .modal .close:focus-visible { background: var(--orange); }
+.modal .tag { margin-bottom: 14px; }
+.m-title { font-size: clamp(1.9rem, 3.2vw, 2.8rem); font-weight: 900; margin: 0 0 6px; }
+.m-client { margin: 0 0 18px; font-family: var(--brush); font-size: 1.7rem; line-height: 1.1; color: var(--orange); }
+.m-facts { margin: 0 0 18px; border-top: 2px solid var(--navy); }
+.m-facts dt { font-family: var(--display); font-weight: 700; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.m-facts dd { margin: 2px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.m-text { margin: 0 0 14px; line-height: 1.6; }
+.modal-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; margin-top: 10px; border-top: 1px solid var(--line); }
+.modal-nav[hidden] { display: none; }
+.m-count { font-family: var(--hand); font-weight: 700; font-size: 1.4rem; color: var(--orange); }
+@media (min-width: 900px) {
+  .modal-card { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); grid-template-rows: none; }
+  .modal-film { min-height: 0; }
+  .modal-side { padding-top: 58px; }
+}
+@media (prefers-reduced-motion: reduce) { .modal-card { transition: none; } }
+
+/* ---------- Section pages ---------- */
+.page-hero { padding: clamp(30px, 6vw, 70px) 0 clamp(30px, 5vw, 56px); }
+.page-hero h1 { font-size: clamp(3.6rem, 13vw, 10rem); font-weight: 900; letter-spacing: -0.05em; line-height: 0.9; margin-top: 18px; }
+.page-sub { position: relative; display: inline-block; margin: 12px 0 0; font-family: var(--brush); font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1; color: var(--orange); transform: rotate(-2deg); }
+.page-lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 46ch; margin: 22px 0 0; color: var(--muted); }
+.crumb { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.icon-roll.back svg { transform: scaleX(-1); }
+.icon-roll.back svg + svg { transform: scaleX(-1) translateX(-120%); }
+a:hover .icon-roll.back svg:first-child { transform: scaleX(-1) translateX(120%); }
+a:hover .icon-roll.back svg + svg { transform: scaleX(-1); }
+.section-tight { padding-top: 10px; }
+.drag-controls { align-items: center; }
+.drag-hint { margin: 0 auto 0 0; color: var(--muted); font-size: .95rem; padding-right: 12px; }
+
+/* Bigger, video-first grids */
+.grid .film { aspect-ratio: 16 / 9; }
+.grid-big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 40px 30px; }
+.grid-big .film-card h3 { font-size: 1.5rem; margin-top: 16px; }
+.film-card { cursor: pointer; }
+
+/* Campaign rows */
+.cases { display: grid; gap: clamp(50px, 7vw, 90px); }
+.case-row { display: grid; gap: 26px; align-items: start; }
+.case-media { all: unset; cursor: pointer; box-sizing: border-box; position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #d9cfc2; clip-path: polygon(0 1%, 100% 0, 99% 100%, 1% 99%); }
+.case-media:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.case-media:hover .play.ghost { transform: scale(1.1); background: var(--orange); }
+.case-copy h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; margin: 0 0 4px; }
+.case-copy .m-text { max-width: 52ch; }
+.as-btn { all: unset; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; font-weight: 700; color: var(--orange); margin-top: 6px; }
+.as-btn svg { width: 30px; height: 16px; }
+@media (min-width: 900px) {
+  .case-row { grid-template-columns: 1.25fr 1fr; gap: 50px; align-items: center; }
+  .case-row:nth-child(even) .case-media { order: 2; }
+}
+
+/* Results (shown only when filled in, in projects.js) */
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 18px 0; }
+.stat { background: var(--navy); color: #fff; padding: 14px 16px; border-radius: 10px; }
+.stat strong { display: block; font-family: var(--display); font-weight: 900; font-size: 1.8rem; line-height: 1; color: var(--orange); }
+.stat span { display: block; margin-top: 6px; font-size: .85rem; opacity: .85; }
+
+/* Next page link */
+.next-page { padding: clamp(40px, 7vw, 90px) 0; border-top: 2px solid var(--navy); }
+.next-page a { display: inline-block; text-decoration: none; }
+.next-title { display: inline-flex; align-items: center; gap: 20px; font-family: var(--display); font-weight: 900; font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.05em; line-height: 1; margin-top: 8px; --roll-color: var(--orange); }
+.next-title .icon-roll { width: 60px; height: 32px; }
+.next-title .icon-roll svg { width: 60px; height: 32px; }
