@@ -171,6 +171,9 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.
 .statement .body { margin-top: 28px; }
 .statement p { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; max-width: 40ch; }
 .statement .meta { font-size: 1rem; color: var(--muted); line-height: 1.7; }
+.statement-grid { display: grid; gap: 40px; align-items: center; }
+.statement-gif { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 12px; }
+@media (min-width: 860px) { .statement-grid { grid-template-columns: 1fr auto; gap: 64px; } }
 
 /* ===== Sections ===== */
 .section { padding: clamp(80px, 11vw, 140px) 0; }
