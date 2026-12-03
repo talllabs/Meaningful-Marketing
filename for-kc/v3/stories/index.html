@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stories | KC Brown</title>
+  <meta name="description" content="KC Brown is a creative leader who loves turning big ideas into real-world impact, with a bit of mischief along the way." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/images/favicon/favicon.ico" sizes="any" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/for-kc/gate.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Caveat+Brush&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- v3 = the v2 design, plus the interaction layer in v3.css / v3.js -->
+  <link rel="stylesheet" href="/for-kc/v2/v2.css" />
+  <link rel="stylesheet" href="/for-kc/v3/v3.css" />
+</head>
+
+<body data-page="Stories">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M6 30 L14 22 M18 8 L19 19 M32 12 L24 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 60 30"><path d="M4 15 H50 M40 5 L52 15 L40 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="curl" viewBox="0 0 80 80"><path d="M70 72 C 40 70, 12 50, 14 14 M4 26 L14 12 L26 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- 12. Context-aware custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <!-- 9. GIF swap: hovering the logo pops up the Super Duper GIF -->
+      <a class="logo" id="logo" href="/for-kc/v3/">KC Brown<svg class="logo-spark wiggle"><use href="#spark"/></svg>
+        <img class="logo-gif" src="/for-kc/super-duper.gif" alt="" width="300" height="300" loading="lazy">
+      </a>
+      <div class="header-actions">
+        <a class="roll-link hide-sm" href="#contact" data-roll>Contact</a>
+        <!-- 5. Menu button: the label rolls from Menu to Close -->
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-swap"><span data-roll>Menu</span><span data-roll>Close</span></span>
+          <span class="burger" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5. Animated navigation overlay with film previews -->
+  <nav class="menu" id="menu" aria-label="Main menu" hidden>
+    <div class="wrap menu-grid">
+      <ol class="menu-links">
+        <li><a href="/for-kc/v3/campaigns/" data-preview="354113974"><small>01</small><span data-roll>Campaigns</span></a></li>
+        <li><a href="/for-kc/v3/stories/" data-preview="430135095"><small>02</small><span data-roll>Stories</span></a></li>
+        <li><a href="/for-kc/v3/silly/" data-preview="232832117"><small>03</small><span data-roll>Silly Stuff</span></a></li>
+        <li><a href="/for-kc/v3/product/" data-preview="196013297"><small>04</small><span data-roll>Product</span></a></li>
+        <li><a href="/for-kc/v3/#about" data-preview-img="editorial.0"><small>05</small><span data-roll>About</span></a></li>
+        <li><a href="#contact" data-preview-gif="/for-kc/super-duper.gif"><small>06</small><span data-roll>Contact</span></a></li>
+      </ol>
+      <div class="menu-preview" aria-hidden="true"><div class="media" id="menuPreview"></div></div>
+    </div>
+    <div class="wrap menu-foot">
+      <a href="/for-kc/resume.html" data-roll>Résumé</a>
+      <a href="https://www.linkedin.com/in/kc-brown-8183088a/" target="_blank" rel="noopener" data-roll>LinkedIn</a>
+    </div>
+  </nav>
+
+  <main id="top" class="page-stories">
+    <section class="page-hero wrap">
+      <a class="crumb" href="/for-kc/v3/"><span class="icon-roll back"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></span><span data-roll>All work</span></a>
+      <h1 class="kinetic" aria-label="Stories"><span class="line">Stories</span></h1>
+      <p class="page-sub">Films people actually finish.<svg class="move-spark wiggle"><use href="#spark"/></svg></p>
+      <p class="page-lede">Mini-documentaries and interviews: real people, in their own words.</p>
+    </section>
+    <section class="section section-tight">
+      <div class="wrap">
+        <div class="grid grid-big" data-films="stories"></div>
+      </div>
+    </section>
+    <section class="wrap next-page">
+      <a href="/for-kc/v3/silly/" data-cursor="view">
+        <span class="eyebrow">Next up</span>
+        <span class="next-title"><span data-roll>Silly Stuff</span> <span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></span>
+      </a>
+    </section>
+  </main>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <svg class="contact-spark wiggle"><use href="#spark"/></svg>
+      <h2>Let’s make something <em>good.</em></h2>
+      <p>I’m open to creative director and creative leadership roles, in New Zealand or remote, plus select freelance projects. If you’ve got a story worth telling, I’d love to hear about it. I reply to every message.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:"><span data-roll>Email me</span></a>
+        <a class="btn" href="/for-kc/resume.html"><span data-roll>Résumé</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/kc-brown-8183088a/" target="_blank" rel="noopener"><span data-roll>LinkedIn</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer"><div class="wrap">© 2026 KC Brown</div></footer>
+
+  <!-- 14. Animated category switcher (bottom right) -->
+  <div class="switcher" id="switcher">
+    <ul class="switch-list" id="switchList" hidden>
+      <li><a href="/for-kc/v3/">Home</a></li>
+      <li><a href="/for-kc/v3/campaigns/">Campaigns</a></li>
+      <li><a href="/for-kc/v3/stories/">Stories</a></li>
+      <li><a href="/for-kc/v3/silly/">Silly Stuff</a></li>
+      <li><a href="/for-kc/v3/product/">Product</a></li>
+    </ul>
+    <button class="switch-btn" id="switchBtn" type="button" aria-expanded="false" aria-controls="switchList">
+      <span class="switch-dot"></span><span class="switch-label" id="switchLabel">Work</span><span class="switch-plus" aria-hidden="true">+</span>
+    </button>
+  </div>
+
+  <!-- Project popup: film on the left, details on the right -->
+  <div class="lightbox modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Project">
+    <div class="modal-card">
+      <button class="close" type="button" aria-label="Close">Close <span aria-hidden="true">✕</span></button>
+      <div class="modal-film"><div class="player"></div></div>
+      <div class="modal-side" data-lenis-prevent>
+        <div class="modal-info" id="modalInfo" aria-live="polite"></div>
+        <div class="modal-nav" id="modalNav" hidden>
+          <button type="button" class="drag-btn" data-step="-1" aria-label="Previous project"><svg><use href="#arrow"/></svg></button>
+          <span class="m-count"></span>
+          <button type="button" class="drag-btn" data-step="1" aria-label="Next project"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="/for-kc/media.js"></script>
+  <script src="/for-kc/v3/projects.js"></script>
+  <script src="/for-kc/v3/v3.js"></script>
+</body>
+</html>

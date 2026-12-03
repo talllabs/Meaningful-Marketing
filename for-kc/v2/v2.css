@@ -96,7 +96,7 @@ svg { overflow: visible; }
 /* ---------- Featured row ---------- */
 .featured { display: grid; gap: 34px; margin-top: 48px; padding-bottom: 20px; }
 .feat { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
-.feat-media, .camp-media, .film { all: unset; cursor: pointer; position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.feat-media, .camp-media, .film { all: unset; cursor: pointer; box-sizing: border-box; position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; }
 .feat-media:hover .play.ghost, .camp-media:hover .play.ghost, .film:hover .play.ghost { transform: scale(1.1); background: var(--orange); }
 .feat h3 { font-size: 1.7rem; margin: 6px 0 8px; }
 .feat p { margin: 0 0 8px; color: var(--muted); max-width: 32ch; }

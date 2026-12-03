@@ -55,20 +55,17 @@
 
   const SHOWCASE = [
     { title: "South Shore Drill Team", line: "A Chicago drill team that turned discipline into joy." },
-    { title: "Camp TOMS", line: "A brand experience that turned giving into a summer adventure." },
-    { title: "Every Mother Counts", line: "A film for TOMS and Every Mother Counts." },
+    { title: "Camp TOMS", line: "A secret film made at the CEO’s request, with no budget and no cast." },
+    { title: "Every Mother Counts", line: "TOMS and Every Mother Counts, on safe pregnancy and childbirth care." },
     { title: "Madefor - Why It Works", name: "Why It Works", line: "Madefor’s programme, explained as a story." }
   ];
-  const CAMPAIGNS = [
-    { title: "Giving Manifesto", sub: "TOMS. Creative direction, video" },
-    { title: "Madefor - Why It Works", name: "Why It Works", sub: "Madefor. Content Director" },
-    { title: "Every Mother Counts", sub: "TOMS. Video" },
-    { title: "Magic Bus", sub: "Watch the film" },
-    { title: "Every Little Color", sub: "Watch the film" },
-    { title: "Clare V", sub: "Watch the film" },
-    { title: "Stand For Tomorrow", sub: "Watch the film" },
-    { title: "The Venice Collection", sub: "TOMS. Product launch" }
-  ];
+  // project words live in /for-kc/v3/projects.js
+  const P = window.KC_PROJECTS || { campaigns: [], others: [] };
+  const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const PROJECTS = {};
+  P.campaigns.forEach((p, i) => { PROJECTS[vimeoId(p.watch)] = { ...p, index: i, tag: p.tag || "Campaign " + String(i + 1).padStart(2, "0") }; });
+  (P.others || []).forEach((p) => { PROJECTS[vimeoId(p.watch)] = { ...p, index: -1 }; });
+  const CAMPAIGNS = P.campaigns.map((p) => ({ title: p.title, sub: [p.client, p.role].filter(Boolean).join(" · "), f: { watch: p.watch } }));
   const GRIDS = {
     stories: ["Every Little Color", "Magic Bus", "Clare V", "Stand For Tomorrow", "Roll N Peace",
       "South Shore Drill Team - Jashon", "Rodney Lucas for TRVL LITE", "Your Next Big Step"],
@@ -77,6 +74,28 @@
     product: ["Apple Watch Band", "Virtual Try On", "TRVL LITE", "The Venice Collection",
       "Spring/Summer '17", "SideChef - Step Into The Kitchen"]
   };
+
+  /* ---------- Campaign rows: video, details and results ---------- */
+  const resultsHTML = (p) => (p.results && p.results.length)
+    ? `<div class="results">${p.results.map(([label, value]) => `<div class="stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("")}</div>`
+    : "";
+  $$("[data-cases]").forEach((wrap) => {
+    P.campaigns.forEach((p, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const row = document.createElement("article");
+      row.className = "case-row reveal";
+      row.innerHTML =
+        `<button class="case-media" type="button" data-watch="${esc(p.watch)}" data-cursor="play" aria-label="Play ${esc(p.title)}">` +
+        `<span class="slide-num">${num}</span><div class="media" data-vimeo="${vimeoId(p.watch)}"></div><span class="play ghost"></span></button>` +
+        `<div class="case-copy"><span class="tag navy">Campaign ${num}</span><h3>${esc(p.title)}</h3>` +
+        (p.client ? `<p class="m-client">${esc(p.client)}</p>` : "") +
+        (p.role ? `<dl class="m-facts"><dt>KC’s role</dt><dd>${esc(p.role)}</dd></dl>` : "") +
+        (p.text || []).map((t) => `<p class="m-text">${esc(t)}</p>`).join("") +
+        resultsHTML(p) +
+        `<button class="text-link as-btn" type="button" data-watch="${esc(p.watch)}">Watch the film <svg><use href="#arrow"/></svg></button></div>`;
+      wrap.appendChild(row);
+    });
+  });
 
   /* ---------- Film grids ---------- */
   $$("[data-films]").forEach((grid) => {
@@ -218,9 +237,9 @@
 
   /* In-page links: close the menu, then glide to the section */
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute("href").slice(1);
+    const a = e.target.closest('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname || a.target) return;
+    const id = a.hash.slice(1);
     const target = id ? document.getElementById(id) : document.body;
     if (!target) return;
     e.preventDefault();
@@ -241,6 +260,7 @@
     track.style.setProperty("--dur", Math.max(12, half / 70) + "s");
   });
 
+  if ($("#showSlides")) {
   /* ---------- 11. Featured carousel with timed progress bars ---------- */
   const slidesBox = $("#showSlides");
   const list = $("#showList");
@@ -295,15 +315,18 @@
     go(0);
   }
 
+  }
+
+  if ($("#drag")) {
   /* ---------- 13. Draggable, endless campaign gallery ---------- */
   const drag = $("#drag");
   const track = $("#dragTrack");
-  const camps = CAMPAIGNS.map((c) => ({ ...c, f: film(c.title) })).filter((c) => c.f);
+  const camps = CAMPAIGNS;
   const slideHTML = (c, i, hidden) =>
     `<article class="slide"${hidden ? ' aria-hidden="true"' : ""}>` +
-    `<button class="slide-media" type="button" data-watch="${c.f.watch}" data-cursor="drag"${hidden ? ' tabindex="-1"' : ""} aria-label="Play ${(c.name || c.title).replace(/"/g, "")}">` +
+    `<button class="slide-media" type="button" data-watch="${c.f.watch}" data-cursor="drag"${hidden ? ' tabindex="-1"' : ""} aria-label="Play ${esc(c.title)}">` +
     `<span class="slide-num">${String(i + 1).padStart(2, "0")}</span><div class="media" data-vimeo="${vimeoId(c.f.watch)}"></div></button>` +
-    `<h3>${c.name || c.title}</h3><p>${c.sub}</p></article>`;
+    `<h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></article>`;
   // three copies: we always show the middle one and quietly jump when we drift into another
   track.innerHTML = [0, 1, 2].map((k) => camps.map((c, i) => slideHTML(c, i, k !== 1)).join("")).join("");
   let setW = 0, x = 0, target = 0, dragging = false, moved = 0, startX = 0, startT = 0, lastX = 0, vel = 0, hovering = false;
@@ -358,19 +381,28 @@
   $$(".drag-btn").forEach((b) => b.addEventListener("click", () => { target -= step() * Number(b.dataset.dir); }));
   drag.addEventListener("mouseenter", () => { hovering = true; });
   drag.addEventListener("mouseleave", () => { hovering = false; });
-  // looping video preview on hover
-  if (finePointer && !reduceMotion) {
-    track.addEventListener("mouseover", (e) => {
-      const m = e.target.closest(".slide-media");
-      if (!m || dragging || m.querySelector("iframe")) return;
-      m.querySelector(".media").appendChild(loopFrame(vimeoId(m.dataset.watch)));
-      m.addEventListener("mouseleave", () => { const fr = m.querySelector("iframe"); if (fr) fr.remove(); }, { once: true });
-    });
-  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { drag.dataset.visible = e.isIntersecting ? "1" : "0"; }).observe(drag);
   }
   window.addEventListener("resize", () => { const old = setW; measure(); if (old) { x = target = -setW - ((-x - old) % old); } });
+  measure();
+  requestAnimationFrame(loop);
+  window.addEventListener("load", measure);
+
+  }
+
+  /* ---------- Looping video preview when hovering any film ---------- */
+  if (finePointer && !reduceMotion) {
+    document.addEventListener("mouseover", (e) => {
+      const m = e.target.closest(".slide-media, .film, .case-media");
+      if (!m || m.querySelector("iframe") || document.querySelector(".drag.dragging")) return;
+      const id = vimeoId(m.dataset.watch);
+      const holder = m.querySelector(".media");
+      if (!id || !holder) return;
+      holder.appendChild(loopFrame(id));
+      m.addEventListener("mouseleave", () => { const fr = m.querySelector("iframe"); if (fr) fr.remove(); }, { once: true });
+    });
+  }
 
   /* ---------- 12. Context-aware custom cursor ---------- */
   const cursor = $("#cursor");
@@ -425,15 +457,9 @@
     switchLabel.replaceChildren(splitInto({ textContent: text }, "rc").frag);
     $$("a", switchList).forEach((a) => a.classList.toggle("current", a.textContent === text));
   };
-  setLabel("Work");
+  setLabel(document.body.dataset.page || "Work");
   switchBtn.addEventListener("click", () => setSwitch(!switchOpen));
   document.addEventListener("click", (e) => { if (switchOpen && !switcher.contains(e.target)) setSwitch(false); });
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setLabel(e.target.dataset.category); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    $$("[data-category]").forEach((s) => io.observe(s));
-  }
 
   /* ---------- Logo + switcher appear once the hero has scrolled away ---------- */
   const logo = $("#logo");
@@ -448,24 +474,66 @@
     switcher.classList.add("show");
   }
 
-  /* ---------- Film player ---------- */
+  /* ---------- Project popup: the film plus its details ---------- */
   const box = $("#lightbox");
   const player = $(".player", box);
+  const info = $("#modalInfo");
+  const nav = $("#modalNav");
   let lastFocus = null;
+  let openIndex = -1;
+  const filmTitle = (id) => { const f = allFilms.find((x) => vimeoId(x.watch) === id); return f ? f.title : ""; };
+
+  const renderInfo = (id) => {
+    const p = PROJECTS[id];
+    openIndex = p ? p.index : -1;
+    if (!p) {
+      const t = filmTitle(id) || (id === vimeoId(M.reel) ? "KC Brown reel" : "");
+      info.innerHTML = t ? `<h2 class="m-title">${esc(t)}</h2>` : "";
+    } else {
+      let html = `<span class="tag ${p.index >= 0 ? "navy" : "orange"}">${esc(p.tag)}</span>`;
+      html += `<h2 class="m-title">${esc(p.title)}</h2>`;
+      if (p.client) html += `<p class="m-client">${esc(p.client)}</p>`;
+      const rows = [];
+      if (p.role) rows.push(["KC’s role", p.role]);
+      (p.facts || []).forEach((f) => rows.push(f));
+      if (rows.length) html += `<dl class="m-facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+      (p.text || []).forEach((t) => { html += `<p class="m-text">${esc(t)}</p>`; });
+      html += resultsHTML(p);
+      info.innerHTML = html;
+    }
+    nav.hidden = openIndex < 0;
+    if (openIndex >= 0) {
+      const count = P.campaigns.length;
+      $(".m-count", nav).textContent = `${String(openIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+    }
+    info.parentElement.scrollTop = 0;
+  };
+
+  const loadFilm = (id) => {
+    const frame = document.createElement("iframe");
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.title = (PROJECTS[id] && PROJECTS[id].title) || filmTitle(id) || "Film";
+    frame.src = `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0`;
+    player.replaceChildren(frame);
+    renderInfo(id);
+  };
+
   function openFilm(url) {
     const id = vimeoId(url || M.reel);
     if (!id) return;
     lastFocus = document.activeElement;
-    const frame = document.createElement("iframe");
-    frame.allow = "autoplay; fullscreen; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.src = `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0`;
-    player.replaceChildren(frame);
+    loadFilm(id);
     box.classList.add("open");
     root.classList.remove("has-cursor");
     lockScroll(true);
     $(".close", box).focus();
   }
+  const stepFilm = (dir) => {
+    if (openIndex < 0) return;
+    const n = P.campaigns.length;
+    loadFilm(vimeoId(P.campaigns[(openIndex + dir + n) % n].watch));
+  };
   const closeFilm = () => {
     box.classList.remove("open");
     player.replaceChildren();
@@ -477,11 +545,25 @@
     if (t && !e.defaultPrevented) { e.preventDefault(); openFilm(t.dataset.watch); }
   });
   $(".close", box).addEventListener("click", closeFilm);
+  $$("[data-step]", nav).forEach((b) => b.addEventListener("click", () => stepFilm(Number(b.dataset.step))));
   box.addEventListener("click", (e) => { if (e.target === box) closeFilm(); });
   document.addEventListener("keydown", (e) => {
+    if (box.classList.contains("open")) {
+      if (e.key === "Escape") closeFilm();
+      else if (e.key === "ArrowRight" && openIndex >= 0) stepFilm(1);
+      else if (e.key === "ArrowLeft" && openIndex >= 0) stepFilm(-1);
+      else if (e.key === "Tab") {
+        // keep keyboard focus inside the popup
+        const f = $$("button, a[href], iframe", box).filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
     if (e.key !== "Escape") return;
-    if (box.classList.contains("open")) closeFilm();
-    else if (menuOpen) { setMenu(false); menuBtn.focus(); }
+    if (menuOpen) { setMenu(false); menuBtn.focus(); }
     else if (switchOpen) { setSwitch(false); switchBtn.focus(); }
   });
 
@@ -489,9 +571,6 @@
   $$("[data-roll]").forEach(makeRoll);
   fillMedia(document);
   $$("[data-loop]").forEach((b) => { if (!reduceMotion) { const id = vimeoId(lookup(b.dataset.loop)); if (id) b.appendChild(loopFrame(id)); } });
-  measure();
-  requestAnimationFrame(loop);
-  window.addEventListener("load", measure);
 
   /* ---------- Scroll reveal ---------- */
   const reveals = $$(".reveal");

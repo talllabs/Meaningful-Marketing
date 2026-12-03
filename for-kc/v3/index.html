@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/for-kc/v3/v3.css" />
 </head>
 
-<body>
+<body data-page="Home">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="spark" viewBox="0 0 40 40"><path d="M6 30 L14 22 M18 8 L19 19 M32 12 L24 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
     <symbol id="arrow" viewBox="0 0 60 30"><path d="M4 15 H50 M40 5 L52 15 L40 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -36,7 +36,7 @@
   <header class="site-header">
     <div class="wrap">
       <!-- 9. GIF swap: hovering the logo pops up the Super Duper GIF -->
-      <a class="logo" id="logo" href="#top">KC Brown<svg class="logo-spark wiggle"><use href="#spark"/></svg>
+      <a class="logo" id="logo" href="/for-kc/v3/">KC Brown<svg class="logo-spark wiggle"><use href="#spark"/></svg>
         <img class="logo-gif" src="/for-kc/super-duper.gif" alt="" width="300" height="300" loading="lazy">
       </a>
       <div class="header-actions">
@@ -54,11 +54,11 @@
   <nav class="menu" id="menu" aria-label="Main menu" hidden>
     <div class="wrap menu-grid">
       <ol class="menu-links">
-        <li><a href="#campaigns" data-preview="354113974"><small>01</small><span data-roll>Campaigns</span></a></li>
-        <li><a href="#stories" data-preview="430135095"><small>02</small><span data-roll>Stories</span></a></li>
-        <li><a href="#silly" data-preview="232832117"><small>03</small><span data-roll>Silly Stuff</span></a></li>
-        <li><a href="#product" data-preview="196013297"><small>04</small><span data-roll>Product</span></a></li>
-        <li><a href="#about" data-preview-img="editorial.0"><small>05</small><span data-roll>About</span></a></li>
+        <li><a href="/for-kc/v3/campaigns/" data-preview="354113974"><small>01</small><span data-roll>Campaigns</span></a></li>
+        <li><a href="/for-kc/v3/stories/" data-preview="430135095"><small>02</small><span data-roll>Stories</span></a></li>
+        <li><a href="/for-kc/v3/silly/" data-preview="232832117"><small>03</small><span data-roll>Silly Stuff</span></a></li>
+        <li><a href="/for-kc/v3/product/" data-preview="196013297"><small>04</small><span data-roll>Product</span></a></li>
+        <li><a href="/for-kc/v3/#about" data-preview-img="editorial.0"><small>05</small><span data-roll>About</span></a></li>
         <li><a href="#contact" data-preview-gif="/for-kc/super-duper.gif"><small>06</small><span data-roll>Contact</span></a></li>
       </ol>
       <div class="menu-preview" aria-hidden="true"><div class="media" id="menuPreview"></div></div>
@@ -122,10 +122,10 @@
     <section class="wrap explore" id="work">
       <p class="explore-label">Explore<br>the work<svg class="explore-arrow"><use href="#curl"/></svg></p>
       <div class="cards">
-        <a class="card navy" href="#campaigns" data-cursor="view"><svg class="card-spark wiggle"><use href="#spark"/></svg><h3 data-roll>Campaigns</h3><p>Creative platforms and measurable impact.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
-        <a class="card sand" href="#stories" data-cursor="view"><h3 data-roll>Stories</h3><p>Human-centred films and documentaries.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
-        <a class="card orange" href="#silly" data-cursor="view"><span class="eyes" aria-hidden="true"><i></i><i></i></span><svg class="card-spark dark wiggle"><use href="#spark"/></svg><h3 data-roll>Silly Stuff</h3><p>Humour, delight and playful experimentation.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
-        <a class="card sky" href="#product" data-cursor="view"><svg class="card-spark dark wiggle"><use href="#spark"/></svg><h3 data-roll>Product</h3><p>Brand, product and experience thinking.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
+        <a class="card navy" href="/for-kc/v3/campaigns/" data-cursor="view"><svg class="card-spark wiggle"><use href="#spark"/></svg><h3 data-roll>Campaigns</h3><p>Creative platforms and measurable impact.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
+        <a class="card sand" href="/for-kc/v3/stories/" data-cursor="view"><h3 data-roll>Stories</h3><p>Human-centred films and documentaries.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
+        <a class="card orange" href="/for-kc/v3/silly/" data-cursor="view"><span class="eyes" aria-hidden="true"><i></i><i></i></span><svg class="card-spark dark wiggle"><use href="#spark"/></svg><h3 data-roll>Silly Stuff</h3><p>Humour, delight and playful experimentation.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
+        <a class="card sky" href="/for-kc/v3/product/" data-cursor="view"><svg class="card-spark dark wiggle"><use href="#spark"/></svg><h3 data-roll>Product</h3><p>Brand, product and experience thinking.</p><span class="icon-roll"><svg class="arr"><use href="#arrow"/></svg><svg class="arr"><use href="#arrow"/></svg></span></a>
       </div>
     </section>
 
@@ -160,42 +160,7 @@
       </div>
     </section>
 
-    <!-- 13. Draggable, endless campaign gallery -->
-    <section class="section" id="campaigns" data-category="Campaigns">
-      <div class="wrap">
-        <div class="head reveal"><span class="tag navy">Campaigns</span><h2>Why should anyone care?</h2><p>Every campaign starts with that question. Drag, scroll sideways, or use the arrows.</p></div>
-      </div>
-      <div class="drag" id="drag" data-cursor="drag" tabindex="0" aria-label="Campaign gallery. Use left and right arrow keys to move.">
-        <div class="drag-track" id="dragTrack"></div>
-      </div>
-      <div class="wrap drag-controls">
-        <button type="button" class="drag-btn" data-dir="-1" aria-label="Previous campaigns"><svg><use href="#arrow"/></svg></button>
-        <button type="button" class="drag-btn" data-dir="1" aria-label="Next campaigns"><svg><use href="#arrow"/></svg></button>
-      </div>
-    </section>
-
-    <section class="section tint-sand" id="stories" data-category="Stories">
-      <div class="wrap">
-        <div class="head reveal"><span class="tag sand">Stories</span><h2>Films people actually finish.</h2><p>Where I started, and still the part I love most.</p></div>
-        <div class="grid" data-films="stories"></div>
-      </div>
-    </section>
-
-    <section class="section" id="silly" data-category="Silly Stuff">
-      <div class="wrap">
-        <div class="head reveal"><span class="tag orange">Silly Stuff</span><h2>A bit of mischief.</h2><p>The experiments, the bits, and the things that made the team laugh first.</p></div>
-        <div class="grid" data-films="silly"></div>
-      </div>
-    </section>
-
-    <section class="section tint-sky" id="product" data-category="Product">
-      <div class="wrap">
-        <div class="head reveal"><span class="tag sky">Product</span><h2>Make the thing make sense.</h2><p>Launches, collections and the stories that sell them.</p></div>
-        <div class="grid" data-films="product"></div>
-      </div>
-    </section>
-
-    <section class="section" id="about" data-category="About">
+    <section class="section" id="about">
       <div class="wrap about">
         <figure class="about-photo reveal"><div class="media" data-media="editorial.0"></div></figure>
         <div class="reveal">
@@ -234,24 +199,36 @@
   <!-- 14. Animated category switcher (bottom right) -->
   <div class="switcher" id="switcher">
     <ul class="switch-list" id="switchList" hidden>
-      <li><a href="#campaigns">Campaigns</a></li>
-      <li><a href="#stories">Stories</a></li>
-      <li><a href="#silly">Silly Stuff</a></li>
-      <li><a href="#product">Product</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="/for-kc/v3/">Home</a></li>
+      <li><a href="/for-kc/v3/campaigns/">Campaigns</a></li>
+      <li><a href="/for-kc/v3/stories/">Stories</a></li>
+      <li><a href="/for-kc/v3/silly/">Silly Stuff</a></li>
+      <li><a href="/for-kc/v3/product/">Product</a></li>
     </ul>
     <button class="switch-btn" id="switchBtn" type="button" aria-expanded="false" aria-controls="switchList">
       <span class="switch-dot"></span><span class="switch-label" id="switchLabel">Work</span><span class="switch-plus" aria-hidden="true">+</span>
     </button>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Film player">
-    <button class="close" type="button">Close ✕</button>
-    <div class="player"></div>
+  <!-- Project popup: film on the left, details on the right -->
+  <div class="lightbox modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Project">
+    <div class="modal-card">
+      <button class="close" type="button" aria-label="Close">Close <span aria-hidden="true">✕</span></button>
+      <div class="modal-film"><div class="player"></div></div>
+      <div class="modal-side" data-lenis-prevent>
+        <div class="modal-info" id="modalInfo" aria-live="polite"></div>
+        <div class="modal-nav" id="modalNav" hidden>
+          <button type="button" class="drag-btn" data-step="-1" aria-label="Previous project"><svg><use href="#arrow"/></svg></button>
+          <span class="m-count"></span>
+          <button type="button" class="drag-btn" data-step="1" aria-label="Next project"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="/for-kc/media.js"></script>
+  <script src="/for-kc/v3/projects.js"></script>
   <script src="/for-kc/v3/v3.js"></script>
 </body>
 </html>
