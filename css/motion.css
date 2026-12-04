@@ -1,0 +1,213 @@
+/* =====================================================
+   MEANINGFUL MARKETING — MOTION LAYER
+   Extra interaction on top of style.css. Loaded on the homepage with
+   js/motion.js. Remove both files' tags to switch it all off.
+    1 loading screen        2 hero letters rise     3 rolling text + arrows
+    4 logo hover flipbook   5 full-screen menu      6 slideshow progress bars
+    7 drag gallery          8 strips + smooth scroll 9 floating navigator
+   10 video project popup  11 custom cursor
+   ===================================================== */
+
+/* Smooth scrolling (Lenis) needs native smooth scrolling off */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.mm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 1. Loading screen ---------- */
+.mm-preloader {
+  position: fixed; inset: 0; z-index: 20000;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--black); color: var(--white);
+  transition: transform .9s cubic-bezier(.77,0,.18,1);
+  /* safety net: never stay up longer than 4.5s, even if a script fails */
+  animation: mmPreGone .8s 4.5s forwards;
+}
+.mm-preloader.is-done { transform: translateY(-100%); }
+@keyframes mmPreGone { to { transform: translateY(-100%); visibility: hidden; } }
+.mm-preloader__word { font-weight: 700; font-size: clamp(2.4rem, 8vw, 6.5rem); letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
+.mm-preloader__word i { font-style: normal; color: var(--gold); animation: mmBlink .9s steps(1) infinite; }
+.mm-preloader__count { font-weight: 300; font-size: clamp(3rem, 12vw, 9rem); line-height: .8; color: var(--gold); font-variant-numeric: tabular-nums; }
+@keyframes mmBlink { 50% { opacity: 0; } }
+
+/* ---------- 2. Hero letters rise ---------- */
+.mm-kinetic { overflow: hidden; }
+.mm-kinetic { white-space: nowrap; }
+.mm-kinetic .mm-ch { display: inline-block; transform: translateY(115%); transition: transform .9s cubic-bezier(.2,.9,.2,1.04); transition-delay: calc(var(--i) * 45ms + 60ms); }
+.mm-ready .mm-kinetic .mm-ch { transform: none; }
+
+/* ---------- 3. Rolling text + arrows ---------- */
+.mm-roll { display: inline-flex; overflow: hidden; vertical-align: top; line-height: 1.2; }
+.mm-roll .mm-rc { position: relative; display: inline-block; white-space: pre; transition: transform .45s cubic-bezier(.6,0,.2,1); transition-delay: calc(var(--i) * 16ms); }
+.mm-roll .mm-rc::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+a:hover > .mm-roll .mm-rc, button:hover > .mm-roll .mm-rc,
+a:focus-visible > .mm-roll .mm-rc, button:focus-visible > .mm-roll .mm-rc,
+a:hover .mm-roll-wrap .mm-rc { transform: translateY(-100%); }
+/* arrows (→ ↓ ↗) slide out and back in instead of rolling */
+.mm-roll .mm-arrow { color: inherit; }
+a:hover > .mm-roll .mm-arrow, button:hover > .mm-roll .mm-arrow { transform: translateY(0); animation: mmArrow .5s cubic-bezier(.6,0,.2,1); }
+@keyframes mmArrow { 0% { transform: none; } 45% { transform: translateX(120%); opacity: 0; } 46% { transform: translateX(-120%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.mm-roll .mm-arrow.is-down { animation-name: mmArrowDown; }
+@keyframes mmArrowDown { 0% { transform: none; } 45% { transform: translateY(120%); opacity: 0; } 46% { transform: translateY(-120%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* ---------- 4. Logo hover flipbook ---------- */
+.nav__logo { position: relative; }
+.mm-logo-pop { position: absolute; left: 0; top: calc(100% + 14px); width: 120px; height: 120px; border: 4px solid var(--white); background: var(--black); box-shadow: 0 16px 40px rgba(0,0,0,.35); opacity: 0; transform: scale(.6) rotate(-8deg); transform-origin: top left; transition: opacity .25s, transform .45s cubic-bezier(.2,.9,.2,1.4); pointer-events: none; overflow: hidden; }
+.mm-logo-pop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.nav__logo:hover .mm-logo-pop, .nav__logo:focus-visible .mm-logo-pop { opacity: 1; transform: rotate(-3deg); }
+.nav__logo:hover .mm-logo-pop img, .nav__logo:focus-visible .mm-logo-pop img { animation: mmFlip 1.6s steps(1) infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes mmFlip { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+
+/* ---------- 5. Full-screen menu ---------- */
+.mm-on .nav__burger {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 12px;
+  width: auto; margin-left: 18px; padding: 10px 16px 10px 20px;
+  border-radius: 40px; background: var(--white); color: var(--black);
+  font: 600 13px/1 var(--font); letter-spacing: .08em; text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+.mm-on .nav__burger:hover { background: var(--gold); }
+.mm-on .nav__burger:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.mm-swap { display: grid; overflow: hidden; height: 1.1em; font-style: normal; }
+.mm-swap b { grid-area: 1 / 1; font-weight: 600; transition: transform .5s cubic-bezier(.6,0,.2,1); }
+.mm-swap b + b { transform: translateY(110%); }
+.mm-menu-open .mm-swap b:first-child { transform: translateY(-110%); }
+.mm-menu-open .mm-swap b + b { transform: none; }
+.mm-lines { display: grid; gap: 4px; width: 18px; font-style: normal; }
+.mm-on .nav__burger .mm-lines span { background: currentColor; height: 2px; margin: 0; }
+.mm-on .nav__burger .mm-lines span:nth-child(2) { display: none; }
+.mm-menu-open .nav__burger .mm-lines span:first-child { transform: translateY(3px) rotate(45deg); }
+.mm-menu-open .nav__burger .mm-lines span:last-child { transform: translateY(-3px) rotate(-45deg); }
+.mm-menu-open .nav__burger { background: var(--gold); }
+/* keep the header (and its Close pill) above the open menu */
+.mm-menu-open .nav { opacity: 1; transform: none; pointer-events: auto; background: transparent; box-shadow: none; }
+.mm-menu-open .nav__links, .mm-menu-open .btn--nav { visibility: hidden; }
+.mm-on .mobile-menu__close { display: none; }
+.mm-on .mobile-menu {
+  transform: none; visibility: hidden;
+  clip-path: circle(0% at calc(100% - 70px) 36px);
+  transition: clip-path .8s cubic-bezier(.77,0,.18,1), visibility 0s .8s;
+}
+.mm-on .mobile-menu.open { visibility: visible; clip-path: circle(150% at calc(100% - 70px) 36px); transition: clip-path .8s cubic-bezier(.77,0,.18,1); }
+.mm-on .mobile-menu li { overflow: hidden; }
+.mm-on .mobile-menu li > a { display: inline-block; transform: translateY(110%); transition: transform .7s cubic-bezier(.2,.9,.2,1); }
+.mm-on .mobile-menu.open li > a { transform: none; }
+.mm-on .mobile-menu li:nth-child(1) > a { transition-delay: .25s; }
+.mm-on .mobile-menu li:nth-child(2) > a { transition-delay: .31s; }
+.mm-on .mobile-menu li:nth-child(3) > a { transition-delay: .37s; }
+.mm-on .mobile-menu li:nth-child(4) > a { transition-delay: .43s; }
+.mm-on .mobile-menu li:nth-child(5) > a { transition-delay: .49s; }
+@media (min-width: 901px) {
+  .mm-on .mobile-menu { padding-left: clamp(40px, 8vw, 140px); }
+  .mm-on .mobile-menu .mobile-nav-stamp__main { font-size: clamp(3rem, 6.5vw, 6rem); }
+}
+@media (max-width: 900px) { .mm-on .nav__burger { margin-left: 0; } }
+
+/* ---------- 6. Slideshow progress bars ---------- */
+.mm-on .hero__dots { gap: 6px; }
+.mm-on .hero__dot { position: relative; width: 30px; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.35); box-shadow: none; transform: none; }
+.mm-on .hero__dot--active { background: rgba(255,255,255,.35); transform: none; }
+.mm-on .hero__dot--active::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: left; animation: mmFill var(--slide-ms, 4s) linear forwards; }
+.mm-on .hero__carousel.is-paused .hero__dot--active::after { animation-play-state: paused; }
+@keyframes mmFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- 7. Drag gallery (Work) ---------- */
+.mm-gallery { margin: 0 0 clamp(50px, 7vw, 90px); }
+.mm-gallery__bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.mm-gallery__hint { margin-right: auto; font-size: 14px; color: var(--text-muted); }
+.mm-gallery__btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--black); color: var(--black); font-size: 18px; transition: background .2s, color .2s; }
+.mm-gallery__btn:hover, .mm-gallery__btn:focus-visible { background: var(--black); color: var(--white); }
+.mm-drag { overflow: hidden; touch-action: pan-y; user-select: none; outline: none; padding: 6px 0 14px; }
+.mm-drag:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+.mm-drag__track { display: flex; gap: 18px; width: max-content; will-change: transform; }
+.mm-card { position: relative; flex: none; width: clamp(240px, 26vw, 340px); display: flex; flex-direction: column; text-align: left; color: var(--black); background: var(--white); border: 2px solid var(--black); transition: transform .4s cubic-bezier(.2,.9,.2,1), box-shadow .4s; }
+.mm-card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--black); }
+.mm-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.mm-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 2px solid var(--black); background: var(--c, var(--black)); }
+.mm-card__media img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.mm-card:hover .mm-card__media img { transform: scale(1.05); }
+.mm-card__num { position: absolute; left: 14px; bottom: 6px; font-weight: 700; font-size: 4.2rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--white); }
+.mm-card__media img + .mm-card__num { color: var(--white); -webkit-text-stroke: 0; text-shadow: 0 2px 12px rgba(0,0,0,.5); font-size: 3rem; }
+.mm-card__body { padding: 16px 18px 18px; }
+.mm-card__label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.mm-card__title { display: block; font-weight: 700; font-size: 1.35rem; line-height: 1.15; text-transform: uppercase; margin: 6px 0 4px; }
+.mm-card__client { font-size: 14px; color: var(--text-muted); }
+.mm-dragging .mm-card { transform: scale(.98); box-shadow: none; }
+
+/* ---------- 8. Tilted scroll strip ---------- */
+.mm-strip-wrap { overflow: hidden; background: var(--black); padding: 26px 0 18px; }
+.mm-strip { background: var(--gold); color: var(--black); transform: rotate(-1.4deg) scaleX(1.04); border-block: 2px solid var(--black); padding: 9px 0; overflow: hidden; white-space: nowrap; }
+.mm-strip__track { display: inline-flex; align-items: center; animation: mmMarquee var(--dur, 22s) linear infinite; will-change: transform; }
+.mm-strip__track span { font-weight: 700; font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; padding: 0 20px; }
+.mm-strip__track b { font-size: 1.1rem; }
+.mm-strip:hover .mm-strip__track { animation-play-state: paused; }
+@keyframes mmMarquee { to { transform: translateX(-50%); } }
+
+/* ---------- 9. Floating navigator ---------- */
+.mm-nav-pill { position: fixed; right: clamp(14px, 3vw, 28px); bottom: clamp(14px, 3vw, 28px); z-index: 900; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .4s, transform .4s; }
+.mm-nav-pill.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.mm-nav-pill__btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 40px; background: var(--black); color: var(--white); font: 600 14px/1 var(--font); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+.mm-nav-pill__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.mm-nav-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: mmBlink 1.6s steps(1) infinite; }
+.mm-nav-pill__label { display: inline-flex; overflow: hidden; height: 1.2em; line-height: 1.2; }
+.mm-nav-pill__label .mm-rc { display: inline-block; white-space: pre; animation: mmRollIn .5s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 22ms); }
+@keyframes mmRollIn { from { transform: translateY(110%); } }
+.mm-nav-pill__plus { font-size: 18px; line-height: 1; transition: transform .35s; }
+.mm-nav-pill.is-open .mm-nav-pill__plus { transform: rotate(45deg); }
+.mm-nav-pill__list { margin: 0; padding: 8px; background: var(--white); border: 2px solid var(--black); box-shadow: 6px 6px 0 var(--black); min-width: 190px; }
+.mm-nav-pill__list a { display: block; padding: 9px 14px; font-weight: 600; font-size: 15px; color: var(--black); }
+.mm-nav-pill__list a:hover, .mm-nav-pill__list a:focus-visible, .mm-nav-pill__list a.is-current { background: var(--gold); }
+
+/* ---------- 10. Video project popup ---------- */
+.mm-pop { position: fixed; inset: 0; z-index: 1200; display: none; place-items: center; padding: clamp(10px, 3vw, 40px); background: rgba(12,12,12,.85); backdrop-filter: blur(6px); }
+.mm-pop.is-open { display: grid; }
+.mm-pop__card { position: relative; width: min(1320px, 100%); max-height: calc(100vh - 2 * clamp(10px, 3vw, 40px)); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--off-white); border: 2px solid var(--black); overflow: hidden; transform: translateY(30px) scale(.96); opacity: 0; transition: transform .5s cubic-bezier(.2,.9,.2,1.1), opacity .3s; }
+.mm-pop.is-shown .mm-pop__card { transform: none; opacity: 1; }
+.mm-pop__film { background: #000; display: grid; place-items: center; }
+.mm-pop__player { width: 100%; aspect-ratio: 16 / 9; }
+.mm-pop__player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mm-pop__side { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: clamp(22px, 3vw, 36px); }
+.mm-pop__info { flex: 1; }
+.mm-pop__close { position: absolute; z-index: 3; top: 12px; right: 12px; padding: 8px 14px; background: var(--black); color: var(--white); font: 600 13px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.mm-pop__close:hover, .mm-pop__close:focus-visible { background: var(--gold); color: var(--black); }
+.mm-pop__client { display: inline-block; background: var(--black); color: var(--white); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; margin-bottom: 14px; }
+.mm-pop__title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; line-height: 1.05; text-transform: uppercase; margin: 0 0 14px; color: var(--black); }
+.mm-pop__desc { margin: 0 0 14px; line-height: 1.6; color: var(--text-body); }
+.mm-pop__more p { margin: 0 0 12px; line-height: 1.6; }
+.mm-pop__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.mm-pop__tags span { border: 1.5px solid var(--black); padding: 3px 9px; font-size: 12px; font-weight: 600; }
+.mm-pop__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; margin-top: 16px; border-top: 2px solid var(--black); }
+.mm-pop__nav button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--black); color: var(--black); font-size: 18px; }
+.mm-pop__nav button:hover, .mm-pop__nav button:focus-visible { background: var(--black); color: var(--white); }
+.mm-pop__count { font-weight: 700; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .mm-pop__card { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); grid-template-rows: none; }
+  .mm-pop__side { padding-top: 58px; }
+}
+
+/* Silent hover preview on video thumbnails */
+.vid-card__thumb { position: relative; }
+.mm-preview { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .6s; z-index: 0; }
+.mm-preview.is-on { opacity: 1; }
+.vid-card__thumb > .js-open-video { position: relative; z-index: 1; }
+
+/* ---------- 11. Custom cursor ---------- */
+.mm-cursor-on, .mm-cursor-on * { cursor: none !important; }
+.mm-cursor { position: fixed; left: 0; top: 0; z-index: 30000; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--gold); pointer-events: none; display: none; place-items: center; transition: width .3s, height .3s, margin .3s, background .3s, opacity .3s; }
+.mm-cursor-on .mm-cursor { display: grid; }
+.mm-cursor__label { font: 700 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--black); opacity: 0; transition: opacity .2s; }
+.mm-cursor.is-link { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(212,160,32,.3); }
+.mm-cursor.is-play, .mm-cursor.is-drag, .mm-cursor.is-view { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+.mm-cursor.is-play .mm-cursor__label, .mm-cursor.is-drag .mm-cursor__label, .mm-cursor.is-view .mm-cursor__label { opacity: 1; }
+.mm-cursor.is-dragging { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--black); }
+.mm-cursor.is-hidden { opacity: 0; }
+
+/* ---------- Reduced motion: keep it calm ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mm-preloader { display: none; }
+  .mm-kinetic .mm-ch { transform: none; transition: none; }
+  .mm-strip__track, .mm-nav-pill__dot, .mm-preloader__word i { animation: none; }
+  .mm-on .mobile-menu, .mm-on .mobile-menu li > a { transition: none; }
+}
