@@ -136,6 +136,28 @@
     stillEls.forEach((el) => io.observe(el));
   } else stillEls.forEach(loadStill);
 
+  /* ---------- Parallax photos (KC side) ---------- */
+  const para = $$("[data-parallax]");
+  if (para.length && !reduceMotion) {
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const vh = innerHeight;
+      para.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.bottom < 0 || r.top > vh) return; // hidden side, or off screen
+        const progress = (r.top + r.height / 2 - vh / 2) / (vh + r.height); // about -0.5 to 0.5
+        const speed = Number(el.dataset.speed) || 0.2;
+        el.firstElementChild.style.transform = `translate3d(0, ${(-progress * speed * r.height).toFixed(1)}px, 0)`;
+      });
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    document.addEventListener("v7:side", ask);
+    move();
+  }
+
   /* ---------- Switching sides ---------- */
   const wipe = $("#wipe");
   const status = $("#sideStatus");
@@ -149,6 +171,7 @@
     syncButtons();
     status.textContent = side === "ken" ? "Now showing Ken, the silly side." : "Now showing KC, the campaign side.";
     window.scrollTo({ top: 0, behavior: "instant" });
+    document.dispatchEvent(new Event("v7:side"));
   };
 
   const confetti = (x, y) => {
