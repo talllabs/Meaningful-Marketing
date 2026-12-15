@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Versions | Internal</title>
+  <meta name="description" content="Internal index of every version of the KC Brown portfolio." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/favicon/favicon.ico" sizes="any" />
+  <script src="/for-kc/gate.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet" />
+  <style>
+    /* Internal page: add a new version by copying one <article class="ver"> block */
+    :root { --paper: #F6F1EB; --white: #fff; --navy: #13243f; --orange: #e4643b; --yellow: #ffd23f; --sky: #8ec5de; --muted: #4f5869; --line: rgba(19, 36, 63, .14); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--navy); font: 16px/1.55 "Inter", system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+    header { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+    .badge { display: inline-block; font: 700 .72rem "Poppins", sans-serif; letter-spacing: .14em; text-transform: uppercase; background: var(--navy); color: var(--white); padding: 5px 10px; border-radius: 99px; }
+    h1 { font: 800 clamp(2.2rem, 6vw, 4rem)/1 "Poppins", sans-serif; letter-spacing: -.03em; margin: 16px 0 10px; }
+    h1 span { font-family: "Caveat Brush", cursive; font-weight: 400; color: var(--orange); letter-spacing: 0; }
+    header p { margin: 0; color: var(--muted); max-width: 60ch; }
+    .list { display: grid; gap: 18px; padding: 34px 0 20px; }
+    .ver { display: grid; grid-template-columns: 110px 1fr auto; gap: 22px; align-items: start; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .ver-num { font: 800 3rem/1 "Poppins", sans-serif; letter-spacing: -.04em; color: var(--orange); }
+    .ver h2 { font: 800 1.45rem/1.15 "Poppins", sans-serif; margin: 0 0 4px; letter-spacing: -.02em; }
+    .meta { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+    .ver ul { margin: 0; padding-left: 18px; }
+    .ver li { margin: 2px 0; }
+    .status { font: 700 .72rem "Poppins", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+    .live { background: #d9f0e0; color: #1d5a33; }
+    .preview { background: var(--yellow); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .links a { text-decoration: none; font: 600 .85rem "Poppins", sans-serif; padding: 9px 16px; border-radius: 99px; border: 2px solid var(--navy); transition: background-color .2s, color .2s; }
+    .links a:first-child { background: var(--navy); color: var(--white); }
+    .links a:hover { background: var(--navy); color: var(--white); }
+    .links a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .extras { padding: 10px 0 40px; }
+    .extras h2 { font: 800 1.2rem "Poppins", sans-serif; margin: 0 0 12px; }
+    .extras .links { margin: 0; }
+    .note { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); padding: 20px 0 50px; }
+    @media (max-width: 700px) {
+      .ver { grid-template-columns: 1fr; gap: 10px; }
+      .ver-num { font-size: 2.2rem; }
+      .status { justify-self: start; grid-row: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <span class="badge">Internal · not for sharing</span>
+    <h1>KC Brown, <span>every version</span></h1>
+    <p>All the versions of KC’s portfolio we’ve built, newest first. Each one is a separate page, so nothing here changes the others.</p>
+  </header>
+
+  <main class="wrap list">
+    <article class="ver">
+      <div class="ver-num">v7</div>
+      <div>
+        <h2>Casey &amp; Ken</h2>
+        <p class="meta">KC’s “two sites in one” idea · December 2026</p>
+        <ul>
+          <li>Split opening screen: “Two KCs. Pick one.”</li>
+          <li>A Casey ⇄ Ken switch in the header, with a colour wipe (and confetti for Ken).</li>
+          <li><strong>Casey:</strong> campaigns with the brief, role and metric slots, plus product films and brand stories.</li>
+          <li><strong>Ken:</strong> a polaroid wall of the silly films, Ken’s rules, and a “kid chaos” slot.</li>
+        </ul>
+        <div class="links">
+          <a href="/for-kc/v7/">Open v7</a>
+          <a href="/for-kc/v7/#casey">Straight to Casey</a>
+          <a href="/for-kc/v7/#ken">Straight to Ken</a>
+        </div>
+      </div>
+      <span class="status preview">Preview until merged</span>
+    </article>
+
+    <article class="ver">
+      <div class="ver-num">v3</div>
+      <div>
+        <h2>v2 plus the interaction layer, on separate pages</h2>
+        <p class="meta">matvoyce-style effects · project popups · KC’s separate-pages note</p>
+        <ul>
+          <li>Loader, custom cursor, rolling text, logo GIF, full-screen menu, drag gallery and more.</li>
+          <li>Popups for campaigns 01–08, with KC’s descriptions.</li>
+          <li>Separate pages for Campaigns, Stories, Silly Stuff and Product, showing videos rather than lists.</li>
+        </ul>
+        <div class="links">
+          <a href="/for-kc/v3/">Open v3</a>
+          <a href="/for-kc/v3/campaigns/">Campaigns</a>
+          <a href="/for-kc/v3/stories/">Stories</a>
+          <a href="/for-kc/v3/silly/">Silly Stuff</a>
+          <a href="/for-kc/v3/product/">Product</a>
+        </div>
+      </div>
+      <span class="status live">Live</span>
+    </article>
+
+    <article class="ver">
+      <div class="ver-num">v2</div>
+      <div>
+        <h2>The playful editorial redesign</h2>
+        <p class="meta">Built from the mockup · background #F6F1EB</p>
+        <ul>
+          <li>“KC BROWN / Creative Director” hero.</li>
+          <li>The logo stays hidden until you scroll.</li>
+          <li>Same fonts and colours as the original.</li>
+        </ul>
+        <div class="links"><a href="/for-kc/v2/">Open v2</a></div>
+      </div>
+      <span class="status live">Live</span>
+    </article>
+
+    <article class="ver">
+      <div class="ver-num">v1</div>
+      <div>
+        <h2>The original</h2>
+        <p class="meta">First KC portfolio · Super Duper GIF beside the statement</p>
+        <ul>
+          <li>The first version of the page, with photos and films from KC’s site.</li>
+        </ul>
+        <div class="links"><a href="/for-kc/">Open v1</a></div>
+      </div>
+      <span class="status live">Live</span>
+    </article>
+  </main>
+
+  <section class="wrap extras">
+    <h2>Shared pieces</h2>
+    <div class="links">
+      <a href="/for-kc/resume.html">Résumé</a>
+      <a href="/for-kc/super-duper.gif">Super Duper GIF</a>
+    </div>
+  </section>
+
+  <p class="wrap note">There is no v4, v5 or v6. We jumped straight to v7 when KC asked for it. To add a new version, copy one of the boxes above and change the words and links.</p>
+</body>
+</html>
