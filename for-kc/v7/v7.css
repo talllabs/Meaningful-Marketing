@@ -352,3 +352,29 @@ html.v7-split-leaving body { overflow: hidden; }
 .k-slot:hover { transform: rotate(var(--r, -2deg)); box-shadow: none; }
 .k-still-empty { background: rgba(19, 36, 63, .12); display: grid; place-items: center; font-size: 3rem; }
 .k-still-empty::after { display: none; }
+
+/* =====================================================
+   KC: full-screen photo bands with parallax
+   ===================================================== */
+.c-band { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; display: flex; align-items: center; background: var(--navy); color: var(--white); }
+.c-band-media { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; will-change: transform; }
+.c-band-media img { width: 100%; height: 100%; object-fit: cover; }
+.c-band.has-copy::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(19, 36, 63, .55), rgba(19, 36, 63, .15) 70%), linear-gradient(to top, rgba(0, 0, 0, .35), transparent 50%); }
+.c-band-copy { position: relative; z-index: 1; }
+.c-band-line { margin: 0; max-width: 16ch; font: 700 clamp(2.2rem, 5.4vw, 4.6rem)/1.04 var(--display); letter-spacing: -.035em; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
+.c-band + .c-section { border-top: 0; }
+
+.c-duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 36px); padding: clamp(50px, 7vw, 90px) 0; border-top: 1px solid var(--line); }
+.c-duo-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 14px; background: var(--sand); }
+.c-duo-low { margin-top: clamp(40px, 8vw, 110px); }
+.c-duo + .c-section { border-top: 0; }
+@media (max-width: 600px) {
+  .c-band { min-height: 440px; height: 80svh; }
+  .c-duo { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .c-band-media { top: 0; bottom: 0; } }
+
+/* the statement banner: shown whole so its headline is never cropped */
+.c-statement { background: var(--navy); }
+.c-statement img { width: 100%; height: auto; }
+.c-statement + .c-section, .c-duo + .c-tease { border-top: 0; }
