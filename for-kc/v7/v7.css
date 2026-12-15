@@ -1,6 +1,6 @@
 /* =====================================================
-   KC BROWN v7: CASEY & KEN
-   One site, two personalities. html[data-side="casey"|"ken"] decides
+   KC BROWN v7: KC & KEN
+   One site, two personalities. html[data-side="kc"|"ken"] decides
    which side shows; the colours and fonts for each live in :root below.
    ===================================================== */
 :root {
@@ -36,11 +36,11 @@ svg { width: 1em; height: 1em; }
 html[data-side="ken"] :focus-visible { outline-color: var(--navy); }
 
 /* ---------- Which side shows ---------- */
-html[data-side="casey"] .side-ken,
-html[data-side="ken"] .side-casey,
-html[data-side="casey"] .brand-ken, html[data-side="ken"] .brand-casey,
-html[data-side="casey"] .contact-ken, html[data-side="ken"] .contact-casey,
-html[data-side="casey"] .foot-ken, html[data-side="ken"] .foot-casey { display: none; }
+html[data-side="kc"] .side-ken,
+html[data-side="ken"] .side-kc,
+html[data-side="kc"] .brand-ken, html[data-side="ken"] .brand-kc,
+html[data-side="kc"] .contact-ken, html[data-side="ken"] .contact-kc,
+html[data-side="kc"] .foot-ken, html[data-side="ken"] .foot-kc { display: none; }
 
 /* =====================================================
    THE SPLIT (first visit): two halves, pick one
@@ -53,7 +53,7 @@ html[data-side="casey"] .foot-ken, html[data-side="ken"] .foot-casey { display: 
   flex: 1 1 50%; display: flex; flex-direction: column; justify-content: center; gap: 14px;
   padding: 40px clamp(24px, 6vw, 90px); transition: flex-basis .6s var(--ease);
 }
-.split-casey { background: var(--paper); color: var(--navy); }
+.split-kc { background: var(--paper); color: var(--navy); }
 .split-ken { background: var(--orange); color: var(--navy); }
 .split-kicker { font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
 .split-name { font: 900 clamp(4rem, 12vw, 10rem)/.85 var(--display); letter-spacing: -.04em; transition: transform .6s var(--pop); }
@@ -61,7 +61,7 @@ html[data-side="casey"] .foot-ken, html[data-side="ken"] .foot-casey { display: 
 .split-list { font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 26ch; }
 .split-go { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; font: 700 .9rem var(--display); text-transform: uppercase; letter-spacing: .08em; }
 .split-go svg { width: 34px; transition: transform .3s var(--ease); }
-.split-casey .split-go { border-bottom: 2px solid currentColor; align-self: flex-start; padding-bottom: 4px; }
+.split-kc .split-go { border-bottom: 2px solid currentColor; align-self: flex-start; padding-bottom: 4px; }
 .split-ken .split-go { align-self: flex-start; background: var(--yellow); padding: 8px 16px; border-radius: 99px; border: 2px solid var(--navy); transform: rotate(-2deg); }
 .split-side:hover .split-go svg, .split-side:focus-visible .split-go svg { transform: translateX(8px); }
 .split-side:focus-visible { outline: 4px solid var(--navy); outline-offset: -10px; }
@@ -77,8 +77,8 @@ html[data-side="casey"] .foot-ken, html[data-side="ken"] .foot-casey { display: 
 .split-mid span { display: block; }
 .split-hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font: 700 1.2rem var(--hand); color: var(--navy); pointer-events: none; }
 @media (hover: hover) {
-  .split:has(.split-casey:hover) .split-casey, .split:has(.split-ken:hover) .split-ken { flex-basis: 62%; }
-  .split-casey:hover .split-name { transform: translateX(10px); }
+  .split:has(.split-kc:hover) .split-kc, .split:has(.split-ken:hover) .split-ken { flex-basis: 62%; }
+  .split-kc:hover .split-name { transform: translateX(10px); }
   .split-ken:hover .split-name { transform: rotate(4deg) scale(1.06); }
 }
 @media (max-width: 700px) {
@@ -91,7 +91,7 @@ html[data-side="casey"] .foot-ken, html[data-side="ken"] .foot-casey { display: 
 }
 
 /* =====================================================
-   HEADER + THE CASEY/KEN SWITCH
+   HEADER + THE KC/KEN SWITCH
    ===================================================== */
 .top {
   position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -110,7 +110,7 @@ html[data-side="ken"] .top { background: color-mix(in srgb, var(--orange) 94%, t
 .flip-opt:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .flip-opt[data-pick="ken"] { font: 400 1.25rem/1 var(--brush); padding-block: 6px; }
 .flip-knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 99px; background: var(--navy); transition: transform .5s var(--pop), background-color .35s; }
-html[data-side="casey"] .flip-opt[data-pick="casey"], html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--white); }
+html[data-side="kc"] .flip-opt[data-pick="kc"], html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--white); }
 html[data-side="ken"] .flip-knob { transform: translateX(100%); background: var(--orange); }
 html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
 @media (max-width: 560px) { .top-contact { display: none; } .brand { font-size: 1rem; } .flip-opt { padding: 7px 14px; } }
@@ -120,7 +120,7 @@ html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
   position: fixed; inset: 0; z-index: 250; pointer-events: none; display: grid; place-items: center;
   clip-path: circle(0 at var(--wx, 50%) var(--wy, 40px)); background: var(--orange); color: var(--navy);
 }
-.wipe.to-casey { background: var(--navy); color: var(--paper); }
+.wipe.to-kc { background: var(--navy); color: var(--paper); }
 .wipe.is-in { clip-path: circle(150% at var(--wx, 50%) var(--wy, 40px)); transition: clip-path .55s cubic-bezier(.7, 0, .3, 1); }
 .wipe.is-out { clip-path: circle(150% at var(--wx, 50%) var(--wy, 40px)); opacity: 0; transition: opacity .35s .1s; }
 .wipe-word { font: 900 clamp(4rem, 16vw, 12rem)/1 var(--display); letter-spacing: -.04em; transform: scale(.8); transition: transform .6s var(--pop); }
@@ -129,7 +129,7 @@ html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
 .wipe.to-ken.is-in .wipe-word { transform: rotate(-6deg) scale(1); }
 
 /* =====================================================
-   CASEY: clean, confident, results first
+   KC: clean, confident, results first
    ===================================================== */
 .c-hero { padding: clamp(60px, 10vw, 130px) 0 clamp(40px, 6vw, 70px); }
 .c-eyebrow { font: 600 .8rem var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin: 0 0 18px; }

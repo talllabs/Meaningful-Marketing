@@ -1,4 +1,4 @@
-/* KC Brown v7: Casey & Ken.
+/* KC Brown v7: KC & Ken.
    Films come from /for-kc/media.js, project words from /for-kc/v3/projects.js.
    The lists below decide which films show on each side (match the film title). */
 (() => {
@@ -10,8 +10,8 @@
   const vimeoId = (url) => (String(url).match(/vimeo\.com\/(\d+)/) || [])[1];
 
   /* ---------- What shows where ---------- */
-  const CASEY_PRODUCT = ["Apple Watch Band", "Virtual Try On", "TRVL LITE", "Spring/Summer '17", "SideChef - Step Into The Kitchen"];
-  const CASEY_STORIES = ["Every Little Color", "South Shore Drill Team", "South Shore Drill Team - Jashon", "Rodney Lucas for TRVL LITE", "Roll N Peace", "Your Next Big Step"];
+  const KC_PRODUCT = ["Apple Watch Band", "Virtual Try On", "TRVL LITE", "Spring/Summer '17", "SideChef - Step Into The Kitchen"];
+  const KC_STORIES = ["Every Little Color", "South Shore Drill Team", "South Shore Drill Team - Jashon", "Rodney Lucas for TRVL LITE", "Roll N Peace", "Your Next Big Step"];
   // Ken's wall: the film, a handwritten note, and a sticker. Rewrite the notes in Ken's voice.
   const KEN_WALL = [
     ["Camp TOMS", "No budget. No cast. Top secret.", "Fave!"],
@@ -45,7 +45,7 @@
       .then((src) => { if (src) el.style.backgroundImage = `url("${src}")`; });
   };
 
-  /* ---------- Casey: campaign cases ---------- */
+  /* ---------- KC: campaign cases ---------- */
   const resultsHTML = (p) => {
     const real = p.results && p.results.length;
     const rows = real ? p.results : METRIC_SLOTS;
@@ -53,7 +53,7 @@
       rows.map(([label, value]) => `<div class="c-stat${real ? "" : " is-todo"}"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`).join("") + "</div>";
   };
   const groups = { campaigns: [], product: [], stories: [], ken: [] };
-  const casesWrap = $("[data-casey-cases]");
+  const casesWrap = $("[data-kc-cases]");
   P.campaigns.forEach((p, i) => {
     const num = String(i + 1).padStart(2, "0");
     const item = { ...p, tag: "Campaign " + num };
@@ -75,9 +75,9 @@
     casesWrap.appendChild(row);
   });
 
-  /* ---------- Casey: product + story grids ---------- */
+  /* ---------- KC: product + story grids ---------- */
   const fillGrid = (name, titles) => {
-    const grid = $(`[data-casey-grid="${name}"]`);
+    const grid = $(`[data-kc-grid="${name}"]`);
     titles.map(film).filter(Boolean).forEach((f) => {
       const words = WORDS[vimeoId(f.watch)] || {};
       const i = groups[name].push({ title: f.title, watch: f.watch, ...words, tag: name === "product" ? "Product film" : "Brand story" }) - 1;
@@ -90,8 +90,8 @@
       grid.appendChild(card);
     });
   };
-  fillGrid("product", CASEY_PRODUCT);
-  fillGrid("stories", CASEY_STORIES);
+  fillGrid("product", KC_PRODUCT);
+  fillGrid("stories", KC_STORIES);
 
   /* ---------- Ken: the polaroid wall ---------- */
   const wall = $("[data-ken-wall]");
@@ -147,7 +147,7 @@
   const apply = (side) => {
     root.dataset.side = side;
     syncButtons();
-    status.textContent = side === "ken" ? "Now showing Ken, the silly side." : "Now showing Casey, the campaign side.";
+    status.textContent = side === "ken" ? "Now showing Ken, the silly side." : "Now showing KC, the campaign side.";
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -179,7 +179,7 @@
     wipe.style.setProperty("--wx", x + "px");
     wipe.style.setProperty("--wy", y + "px");
     wipe.className = "wipe to-" + side;
-    $(".wipe-word", wipe).textContent = side === "ken" ? "Ken!" : "Casey.";
+    $(".wipe-word", wipe).textContent = side === "ken" ? "Ken!" : "KC.";
     requestAnimationFrame(() => requestAnimationFrame(() => wipe.classList.add("is-in")));
     setTimeout(() => {
       apply(side);
@@ -210,7 +210,8 @@
     else setSide(pick.dataset.pick, pick);
   });
   window.addEventListener("hashchange", () => {
-    const m = (location.hash.match(/^#(casey|ken)$/) || [])[1];
+    let m = (location.hash.match(/^#(kc|casey|ken)$/) || [])[1];
+    if (m === "casey") m = "kc";
     if (m && m !== root.dataset.side) setSide(m);
   });
   syncButtons();
