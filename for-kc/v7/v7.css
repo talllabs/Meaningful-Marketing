@@ -130,9 +130,16 @@ html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
 /* =====================================================
    KC: clean, confident, results first
    ===================================================== */
-.c-hero { padding: clamp(60px, 10vw, 130px) 0 clamp(40px, 6vw, 70px); }
+.c-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 6vw, 70px); display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+.c-hero-copy { min-width: 0; }
+.c-hero-photo { position: relative; overflow: hidden; border-radius: 18px; background: var(--sky); height: min(76vh, 720px); min-height: 420px; }
+.c-hero .c-clients { grid-column: 1 / -1; margin-top: 10px; }
+@media (max-width: 860px) {
+  .c-hero { grid-template-columns: 1fr; }
+  .c-hero-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
 .c-eyebrow { font: 600 .8rem var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin: 0 0 18px; }
-.c-title { font: 800 clamp(2.4rem, 6.4vw, 5.4rem)/1.02 var(--display); letter-spacing: -.035em; margin: 0; max-width: 15ch; }
+.c-title { font: 800 clamp(2.3rem, 4.8vw, 4.6rem)/1.02 var(--display); letter-spacing: -.035em; margin: 0; max-width: 15ch; }
 .c-title em { font-style: normal; color: var(--orange); }
 .c-lede { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 46ch; margin: 24px 0 0; }
 .c-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
