@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KC Brown | Casey &amp; Ken</title>
-  <meta name="description" content="Two sides of KC Brown: Casey, the campaign and product creative director, and Ken, the goofball who makes the silly stuff." />
+  <title>KC Brown | KC &amp; Ken</title>
+  <meta name="description" content="Two sides of KC Brown: KC, the campaign and product creative director, and Ken, the goofball who makes the silly stuff." />
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/images/favicon/favicon.ico" sizes="any" />
   <script>document.documentElement.classList.add("js");</script>
@@ -12,9 +12,12 @@
   <!-- Pick the side before the page draws, so it never flashes the wrong one -->
   <script>
     (function () {
-      var m = (location.hash.match(/^#(casey|ken)\b/) || [])[1], saved = null;
-      try { saved = localStorage.getItem("kc-v7-side"); } catch (e) {}
-      document.documentElement.dataset.side = m || saved || "casey";
+      // older links and saved choices said "casey": treat them as "kc"
+      var fix = function (v) { return v === "casey" ? "kc" : v; };
+      var m = fix((location.hash.match(/^#(kc|casey|ken)\b/) || [])[1]), saved = null;
+      try { saved = fix(localStorage.getItem("kc-v7-side")); } catch (e) {}
+      if (saved !== "kc" && saved !== "ken") saved = null;
+      document.documentElement.dataset.side = m || saved || "kc";
       if (m || saved) document.documentElement.classList.add("v7-picked");
     })();
   </script>
@@ -34,11 +37,11 @@
 
   <!-- ================= THE SPLIT: pick a KC ================= -->
   <section class="split" id="split" aria-label="Choose a side of KC">
-    <button class="split-side split-casey" type="button" data-pick="casey">
+    <button class="split-side split-kc" type="button" data-pick="kc">
       <span class="split-kicker">The one who gets you results</span>
-      <span class="split-name">Casey</span>
+      <span class="split-name">KC</span>
       <span class="split-list">Campaigns · Product films · Brand stories</span>
-      <span class="split-go">Meet Casey <svg><use href="#arrow"/></svg></span>
+      <span class="split-go">Meet KC <svg><use href="#arrow"/></svg></span>
     </button>
     <button class="split-side split-ken" type="button" data-pick="ken">
       <span class="split-kicker">The one who makes you laugh</span>
@@ -56,11 +59,11 @@
   <!-- ================= HEADER + THE SWITCH ================= -->
   <header class="top">
     <a class="brand" href="#top" aria-label="KC Brown, back to top">
-      <span class="brand-casey">Casey Brown</span>
+      <span class="brand-kc">KC Brown</span>
       <span class="brand-ken">Ken Brown<svg class="brand-spark"><use href="#spark"/></svg></span>
     </a>
     <div class="flip" role="group" aria-label="Which KC">
-      <button type="button" class="flip-opt" data-pick="casey">Casey</button>
+      <button type="button" class="flip-opt" data-pick="kc">KC</button>
       <button type="button" class="flip-opt" data-pick="ken">Ken</button>
       <span class="flip-knob" aria-hidden="true"></span>
     </div>
@@ -71,12 +74,12 @@
   <div class="wipe" id="wipe" aria-hidden="true"><span class="wipe-word"></span></div>
   <p class="sr-only" id="sideStatus" aria-live="polite"></p>
 
-  <!-- ================= CASEY ================= -->
-  <main class="side side-casey" id="casey" data-side="casey">
+  <!-- ================= KC ================= -->
+  <main class="side side-kc" id="kc" data-side="kc">
     <section class="c-hero wrap">
       <p class="c-eyebrow">Creative Director · Producer · Director</p>
       <h1 class="c-title">Campaigns that <em>move</em> people, and the numbers to prove it.</h1>
-      <p class="c-lede">I’m Casey. I lead brand campaigns, product launches and story-driven films, from the brief to the final cut.</p>
+      <p class="c-lede">I’m KC. I lead brand campaigns, product launches and story-driven films, from the brief to the final cut.</p>
       <div class="c-actions">
         <a class="c-btn primary" href="#c-campaigns">See the campaigns</a>
         <a class="c-btn" href="/for-kc/resume.html">Résumé</a>
@@ -92,7 +95,7 @@
         <h2>Campaigns</h2>
         <p>The brief, my role, what we made, and how it landed.</p>
       </div>
-      <div class="c-cases" data-casey-cases></div>
+      <div class="c-cases" data-kc-cases></div>
     </section>
 
     <section class="c-section wrap" id="c-product">
@@ -101,7 +104,7 @@
         <h2>Product films</h2>
         <p>Launches, explainers and products in motion.</p>
       </div>
-      <div class="c-grid" data-casey-grid="product"></div>
+      <div class="c-grid" data-kc-grid="product"></div>
     </section>
 
     <section class="c-section wrap" id="c-stories">
@@ -110,7 +113,7 @@
         <h2>Brand stories</h2>
         <p>Interview-led mini-documentaries about real people.</p>
       </div>
-      <div class="c-grid" data-casey-grid="stories"></div>
+      <div class="c-grid" data-kc-grid="stories"></div>
     </section>
 
     <section class="c-tease wrap">
@@ -151,14 +154,14 @@
 
     <section class="k-tease wrap">
       <p>OK, OK. You need someone serious?</p>
-      <button type="button" class="k-tease-btn" data-pick="casey">Back to Casey <svg><use href="#arrow"/></svg></button>
+      <button type="button" class="k-tease-btn" data-pick="kc">Back to KC <svg><use href="#arrow"/></svg></button>
     </section>
   </main>
 
   <!-- ================= CONTACT (both sides) ================= -->
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2 class="contact-casey">Let’s make something <em>good.</em></h2>
+      <h2 class="contact-kc">Let’s make something <em>good.</em></h2>
       <h2 class="contact-ken">Wanna make something <em>weird?</em></h2>
       <p>I’m open to creative director and creative leadership roles, in New Zealand or remote, plus select freelance projects. I reply to every message.</p>
       <div class="contact-btns">
@@ -168,7 +171,7 @@
       </div>
     </div>
   </section>
-  <footer class="foot"><div class="wrap">© 2026 KC Brown · <span class="foot-casey">Casey and Ken are the same guy.</span><span class="foot-ken">Ken and Casey are the same guy. Don’t tell anyone.</span></div></footer>
+  <footer class="foot"><div class="wrap">© 2026 KC Brown · <span class="foot-kc">KC and Ken are the same guy.</span><span class="foot-ken">Ken and KC are the same guy. Don’t tell anyone.</span></div></footer>
 
   <!-- ================= PROJECT POPUP ================= -->
   <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Project" hidden>
