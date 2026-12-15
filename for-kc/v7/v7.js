@@ -158,6 +158,28 @@
     move();
   }
 
+  /* ---------- Googly eyes follow the mouse ---------- */
+  const eyes = $$(".eyes");
+  if (eyes.length) {
+    const tracks = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion;
+    if (!tracks) eyes.forEach((e) => { if (!reduceMotion) e.classList.add("is-idle"); });
+    else {
+      let mx = 0, my = 0, queued = false;
+      const look = () => {
+        queued = false;
+        $$(".eyes i").forEach((eye) => {
+          const r = eye.getBoundingClientRect();
+          if (!r.width) return;
+          const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+          const max = r.width / 2 - 8, d = Math.hypot(dx, dy) || 1, k = Math.min(max, d / 12) / d;
+          eye.style.setProperty("--ex", (dx * k).toFixed(1) + "px");
+          eye.style.setProperty("--ey", (dy * k).toFixed(1) + "px");
+        });
+      };
+      addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
+    }
+  }
+
   /* ---------- Switching sides ---------- */
   const wipe = $("#wipe");
   const status = $("#sideStatus");

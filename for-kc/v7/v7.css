@@ -130,9 +130,16 @@ html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
 /* =====================================================
    KC: clean, confident, results first
    ===================================================== */
-.c-hero { padding: clamp(60px, 10vw, 130px) 0 clamp(40px, 6vw, 70px); }
+.c-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(40px, 6vw, 70px); display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+.c-hero-copy { min-width: 0; }
+.c-hero-photo { position: relative; overflow: hidden; border-radius: 18px; background: var(--sky); height: min(76vh, 720px); min-height: 420px; }
+.c-hero .c-clients { grid-column: 1 / -1; margin-top: 10px; }
+@media (max-width: 860px) {
+  .c-hero { grid-template-columns: 1fr; }
+  .c-hero-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
 .c-eyebrow { font: 600 .8rem var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin: 0 0 18px; }
-.c-title { font: 800 clamp(2.4rem, 6.4vw, 5.4rem)/1.02 var(--display); letter-spacing: -.035em; margin: 0; max-width: 15ch; }
+.c-title { font: 800 clamp(2.3rem, 4.8vw, 4.6rem)/1.02 var(--display); letter-spacing: -.035em; margin: 0; max-width: 15ch; }
 .c-title em { font-style: normal; color: var(--orange); }
 .c-lede { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 46ch; margin: 24px 0 0; }
 .c-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -252,10 +259,21 @@ html[data-side="ken"] .flip-opt[data-pick="ken"] { color: var(--navy); }
 .k-card:nth-child(even) .k-sticker { background: var(--sky); right: auto; left: -14px; transform: rotate(-10deg); }
 
 .k-rules ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.k-rules li { background: var(--navy); color: var(--paper); padding: 26px 22px; border-radius: 18px; font: italic 400 1.6rem/1.15 var(--hand); transform: rotate(-1.5deg); }
-.k-rules li:nth-child(2) { background: var(--yellow); color: var(--navy); transform: rotate(1.5deg); }
-.k-rules li:nth-child(3) { background: var(--sky); color: var(--navy); transform: rotate(-.5deg); }
-.k-rules li span { display: block; font: 400 3rem/1 var(--brush); margin-bottom: 6px; }
+/* one calm card style (cream paper, navy ink) so the colours stop fighting the orange */
+.k-rules li { position: relative; background: var(--paper); color: var(--navy); padding: 28px 24px 26px; border: 3px solid var(--navy); border-radius: 18px; box-shadow: 6px 6px 0 var(--navy); font: italic 400 1.6rem/1.15 var(--hand); transform: rotate(-1deg); }
+.k-rules li:nth-child(2) { transform: rotate(1deg); }
+.k-rules li:nth-child(3) { transform: rotate(-.5deg); }
+.k-rule-num { display: block; font: italic 400 3.4rem/1 var(--brush); color: var(--orange); margin-bottom: 8px; }
+
+/* googly eyes (back from v2/v3): they follow the mouse */
+.eyes { position: absolute; top: 18px; right: 18px; display: flex; gap: 3px; }
+.eyes i { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--white); border: 2px solid var(--navy); }
+.eyes i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--navy); transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .12s ease-out; }
+.k-rules li:nth-child(2) .eyes i { width: 34px; height: 34px; }
+.k-rules li:nth-child(3) .eyes i:first-child { width: 24px; height: 24px; margin-top: 6px; }
+/* no mouse? they look around on their own */
+.eyes.is-idle i::after { animation: kLook 5s ease-in-out infinite; }
+@keyframes kLook { 0%, 40%, 100% { transform: none; } 50%, 70% { transform: translate(-6px, 3px); } 80%, 90% { transform: translate(4px, 5px); } }
 
 .k-tease { padding: clamp(50px, 8vw, 100px) 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .k-tease p { font: 400 clamp(2rem, 4.4vw, 3.2rem)/1.05 var(--brush); margin: 0; }
