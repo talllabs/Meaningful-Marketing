@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Brown | Casey &amp; Ken</title>
+  <meta name="description" content="Two sides of KC Brown: Casey, the campaign and product creative director, and Ken, the goofball who makes the silly stuff." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/images/favicon/favicon.ico" sizes="any" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/for-kc/gate.js"></script>
+  <!-- Pick the side before the page draws, so it never flashes the wrong one -->
+  <script>
+    (function () {
+      var m = (location.hash.match(/^#(casey|ken)\b/) || [])[1], saved = null;
+      try { saved = localStorage.getItem("kc-v7-side"); } catch (e) {}
+      document.documentElement.dataset.side = m || saved || "casey";
+      if (m || saved) document.documentElement.classList.add("v7-picked");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Caveat+Brush&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/for-kc/v7/v7.css" />
+</head>
+
+<body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 40 40"><path d="M6 30 L14 22 M18 8 L19 19 M32 12 L24 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 60 30"><path d="M4 15 H50 M40 5 L52 15 L40 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="squiggle" viewBox="0 0 120 20"><path d="M2 12 C 12 2, 22 2, 32 12 S 52 22, 62 12 S 82 2, 92 12 S 112 22, 118 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 3 L24.5 15 L37 15.5 L27 23.5 L30.5 36 L20 28.5 L9.5 36 L13 23.5 L3 15.5 L15.5 15 Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- ================= THE SPLIT: pick a KC ================= -->
+  <section class="split" id="split" aria-label="Choose a side of KC">
+    <button class="split-side split-casey" type="button" data-pick="casey">
+      <span class="split-kicker">The one who gets you results</span>
+      <span class="split-name">Casey</span>
+      <span class="split-list">Campaigns · Product films · Brand stories</span>
+      <span class="split-go">Meet Casey <svg><use href="#arrow"/></svg></span>
+    </button>
+    <button class="split-side split-ken" type="button" data-pick="ken">
+      <span class="split-kicker">The one who makes you laugh</span>
+      <span class="split-name">Ken!</span>
+      <span class="split-list">Silly films · Experiments · Pure chaos</span>
+      <span class="split-go">Meet Ken <svg><use href="#arrow"/></svg></span>
+      <svg class="split-doodle d1" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="split-doodle d2" aria-hidden="true"><use href="#squiggle"/></svg>
+      <svg class="split-doodle d3" aria-hidden="true"><use href="#spark"/></svg>
+    </button>
+    <div class="split-mid" aria-hidden="true"><span>Two KCs.</span><span>Pick one.</span></div>
+    <p class="split-hint">You can switch any time.</p>
+  </section>
+
+  <!-- ================= HEADER + THE SWITCH ================= -->
+  <header class="top">
+    <a class="brand" href="#top" aria-label="KC Brown, back to top">
+      <span class="brand-casey">Casey Brown</span>
+      <span class="brand-ken">Ken Brown<svg class="brand-spark"><use href="#spark"/></svg></span>
+    </a>
+    <div class="flip" role="group" aria-label="Which KC">
+      <button type="button" class="flip-opt" data-pick="casey">Casey</button>
+      <button type="button" class="flip-opt" data-pick="ken">Ken</button>
+      <span class="flip-knob" aria-hidden="true"></span>
+    </div>
+    <a class="top-contact" href="#contact">Contact</a>
+  </header>
+
+  <!-- the colour wipe that plays while switching sides -->
+  <div class="wipe" id="wipe" aria-hidden="true"><span class="wipe-word"></span></div>
+  <p class="sr-only" id="sideStatus" aria-live="polite"></p>
+
+  <!-- ================= CASEY ================= -->
+  <main class="side side-casey" id="casey" data-side="casey">
+    <section class="c-hero wrap">
+      <p class="c-eyebrow">Creative Director · Producer · Director</p>
+      <h1 class="c-title">Campaigns that <em>move</em> people, and the numbers to prove it.</h1>
+      <p class="c-lede">I’m Casey. I lead brand campaigns, product launches and story-driven films, from the brief to the final cut.</p>
+      <div class="c-actions">
+        <a class="c-btn primary" href="#c-campaigns">See the campaigns</a>
+        <a class="c-btn" href="/for-kc/resume.html">Résumé</a>
+      </div>
+      <ul class="c-clients" aria-label="Brands I’ve worked with">
+        <li>TOMS</li><li>Madefor</li><li>Every Mother Counts</li><li>Magic Bus</li><li>Clare V.</li><li>SideChef</li><li>TRVL LITE</li>
+      </ul>
+    </section>
+
+    <section class="c-section wrap" id="c-campaigns">
+      <div class="c-head">
+        <span class="c-num">01</span>
+        <h2>Campaigns</h2>
+        <p>The brief, my role, what we made, and how it landed.</p>
+      </div>
+      <div class="c-cases" data-casey-cases></div>
+    </section>
+
+    <section class="c-section wrap" id="c-product">
+      <div class="c-head">
+        <span class="c-num">02</span>
+        <h2>Product films</h2>
+        <p>Launches, explainers and products in motion.</p>
+      </div>
+      <div class="c-grid" data-casey-grid="product"></div>
+    </section>
+
+    <section class="c-section wrap" id="c-stories">
+      <div class="c-head">
+        <span class="c-num">03</span>
+        <h2>Brand stories</h2>
+        <p>Interview-led mini-documentaries about real people.</p>
+      </div>
+      <div class="c-grid" data-casey-grid="stories"></div>
+    </section>
+
+    <section class="c-tease wrap">
+      <p>There’s another side to all this.</p>
+      <button type="button" class="c-tease-btn" data-pick="ken">Meet Ken, the goofball <svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+
+  <!-- ================= KEN ================= -->
+  <main class="side side-ken" id="ken" data-side="ken">
+    <section class="k-hero wrap">
+      <img class="k-gif" src="/for-kc/super-duper.gif" alt="Super Duper!" width="300" height="300" loading="lazy">
+      <div class="k-hero-copy">
+        <p class="k-hi">Hi. I’m</p>
+        <h1 class="k-title"><span>K</span><span>E</span><span>N</span><span>!</span></h1>
+        <p class="k-lede">Yes, the most corporate name in human history. No, I’m not corporate. This is where the silly stuff lives.</p>
+        <svg class="k-squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
+      </div>
+      <svg class="k-doodle k-d1" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="k-doodle k-d2" aria-hidden="true"><use href="#spark"/></svg>
+    </section>
+
+    <div class="k-tape" aria-hidden="true"><div class="k-tape-track"></div></div>
+
+    <section class="k-section wrap" id="k-silly">
+      <h2 class="k-h2">Stuff I made <span>(for fun)</span></h2>
+      <div class="k-wall" data-ken-wall></div>
+    </section>
+
+    <section class="k-section wrap k-rules">
+      <h2 class="k-h2">Ken’s rules</h2>
+      <ol>
+        <li><span>1</span>If the team doesn’t laugh first, start over.</li>
+        <li><span>2</span>No budget is not the same as no idea.</li>
+        <li><span>3</span>Kids are the best (and worst) actors.</li>
+      </ol>
+    </section>
+
+    <section class="k-tease wrap">
+      <p>OK, OK. You need someone serious?</p>
+      <button type="button" class="k-tease-btn" data-pick="casey">Back to Casey <svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+
+  <!-- ================= CONTACT (both sides) ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="contact-casey">Let’s make something <em>good.</em></h2>
+      <h2 class="contact-ken">Wanna make something <em>weird?</em></h2>
+      <p>I’m open to creative director and creative leadership roles, in New Zealand or remote, plus select freelance projects. I reply to every message.</p>
+      <div class="contact-btns">
+        <a class="c-btn primary" href="mailto:">Email me</a>
+        <a class="c-btn" href="/for-kc/resume.html">Résumé</a>
+        <a class="c-btn" href="https://www.linkedin.com/in/kc-brown-8183088a/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <footer class="foot"><div class="wrap">© 2026 KC Brown · <span class="foot-casey">Casey and Ken are the same guy.</span><span class="foot-ken">Ken and Casey are the same guy. Don’t tell anyone.</span></div></footer>
+
+  <!-- ================= PROJECT POPUP ================= -->
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Project" hidden>
+    <div class="pop-card">
+      <button class="pop-close" type="button">Close <span aria-hidden="true">✕</span></button>
+      <div class="pop-film"></div>
+      <div class="pop-side">
+        <div class="pop-info" aria-live="polite"></div>
+        <div class="pop-nav">
+          <button type="button" data-step="-1" aria-label="Previous project"><svg class="flip-x"><use href="#arrow"/></svg></button>
+          <span class="pop-count"></span>
+          <button type="button" data-step="1" aria-label="Next project"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/for-kc/media.js"></script>
+  <script src="/for-kc/v3/projects.js"></script>
+  <script src="/for-kc/v7/v7.js"></script>
+</body>
+</html>

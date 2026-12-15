@@ -246,7 +246,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     e.preventDefault();
     const offset = 72; // nav height
     const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    // js/motion.js sets window.mmLenis when smooth scrolling is on
+    if (window.mmLenis) window.mmLenis.scrollTo(top, { duration: 1.3 });
+    else window.scrollTo({ top, behavior: 'smooth' });
   });
 });
 
@@ -344,24 +346,56 @@ document.querySelectorAll('.about__squiggle, .ai__squiggle').forEach(svg => {
     pauseBtn.firstElementChild.textContent = paused ? '▶' : '❚❚';
   }
 
+  // One timer that restarts on every slide change and pauses with the
+  // slideshow, so any progress indicator stays in step with the slides.
+  const INTERVAL = 4000;
+  let timer = null;
+  let started = 0;
+  let remaining = INTERVAL;
+
+  function running() { return !paused && !hovering; }
+
+  function schedule(ms) {
+    clearTimeout(timer);
+    remaining = ms;
+    started = Date.now();
+    timer = setTimeout(() => show((current + 1) % slides.length), ms);
+  }
+
+  function syncState() {
+    if (carousel) carousel.classList.toggle('is-paused', !running());
+    if (running()) {
+      schedule(remaining);
+    } else {
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (Date.now() - started));
+    }
+  }
+
+  function show(index) {
+    goTo(index);
+    remaining = INTERVAL;
+    if (running()) schedule(INTERVAL);
+  }
+
+  if (carousel) carousel.style.setProperty('--slide-ms', INTERVAL + 'ms');
+
   dots.forEach(dot => {
-    dot.addEventListener('click', () => goTo(Number(dot.dataset.index)));
+    dot.addEventListener('click', () => show(Number(dot.dataset.index)));
   });
 
   if (pauseBtn) {
-    pauseBtn.addEventListener('click', () => { paused = !paused; updatePauseBtn(); });
+    pauseBtn.addEventListener('click', () => { paused = !paused; updatePauseBtn(); syncState(); });
     updatePauseBtn();
   }
   if (carousel) {
-    carousel.addEventListener('mouseenter', () => { hovering = true; });
-    carousel.addEventListener('mouseleave', () => { hovering = false; });
-    carousel.addEventListener('focusin', () => { hovering = true; });
-    carousel.addEventListener('focusout', () => { hovering = false; });
+    carousel.addEventListener('mouseenter', () => { hovering = true; syncState(); });
+    carousel.addEventListener('mouseleave', () => { hovering = false; syncState(); });
+    carousel.addEventListener('focusin', () => { hovering = true; syncState(); });
+    carousel.addEventListener('focusout', () => { hovering = false; syncState(); });
   }
 
-  setInterval(() => {
-    if (!paused && !hovering) goTo((current + 1) % slides.length);
-  }, 4000);
+  syncState();
 })();
 
 /* --------------------------------------------------
