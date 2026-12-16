@@ -4,8 +4,8 @@
    the page, so it is safe to load anywhere after js/script.js.
     1 loading screen        2 hero letters rise     3 rolling text + arrows
     4 logo hover flipbook   5 full-screen menu      6 slideshow bars (CSS)
-    7 drag gallery          8 strip + smooth scroll 9 floating navigator
-   10 video project popup  11 custom cursor
+    7 drag gallery          8 (removed) 9 floating navigator
+   10 video project popup
    ===================================================== */
 (function () {
   var root = document.documentElement;
@@ -101,25 +101,11 @@
     stamp.replaceChildren(frag);
   });
 
-  /* ---------- 8a. Smooth scrolling ---------- */
-  var lenis = null;
-  if (window.Lenis && !reduceMotion) {
-    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-    window.mmLenis = lenis; // js/script.js uses this for its anchor links
-    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-    // Pop-ups on this site lock the page with body overflow:hidden.
-    // Pause smooth scrolling while they are open, and let them scroll on their own.
-    $$('#contactModal, #videoOverlay, #webPromo, #mobileMenu').forEach(function (el) { el.setAttribute('data-lenis-prevent', ''); });
-    new MutationObserver(function () {
-      if (body.style.overflow === 'hidden') lenis.stop(); else lenis.start();
-    }).observe(body, { attributes: true, attributeFilter: ['style'] });
-  }
+  /* Jump to a section, using the browser's own scrolling */
   function scrollToEl(el) {
     if (!el) return;
     var top = el.getBoundingClientRect().top + window.scrollY - NAV_H;
-    if (lenis) lenis.scrollTo(top, { duration: 1.3 });
-    else window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
   /* ---------- 4. Logo hover flipbook (hero photos) ---------- */
@@ -209,7 +195,7 @@
       '<div class="container mm-gallery__bar"><p class="mm-gallery__hint">Drag, scroll sideways, or use the arrows. Pick a project to jump to it.</p>' +
       '<button type="button" class="mm-gallery__btn" data-dir="-1" aria-label="Previous case studies">←</button>' +
       '<button type="button" class="mm-gallery__btn" data-dir="1" aria-label="Next case studies">→</button></div>' +
-      '<div class="mm-drag" tabindex="0" data-cursor="drag" aria-label="Case studies at a glance. Use the left and right arrow keys to move.">' +
+      '<div class="mm-drag" tabindex="0" aria-label="Case studies at a glance. Use the left and right arrow keys to move.">' +
       '<div class="mm-drag__track">' + [0, 1, 2].map(function (copy) { return items.map(function (it) { return cardHTML(it, copy !== 1); }).join(''); }).join('') + '</div></div>';
     var intro = $('#work > .container');
     if (intro) intro.insertAdjacentElement('afterend', gallery); else work.prepend(gallery);
@@ -233,7 +219,6 @@
       if (e.button !== 0) return;
       dragging = true; moved = 0; startX = lastX = e.clientX; startT = target; vel = 0;
       drag.classList.add('mm-dragging');
-      cursorForce('dragging');
     });
     window.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -247,7 +232,6 @@
       dragging = false;
       drag.classList.remove('mm-dragging');
       target += vel * 14;
-      cursorForce(null);
     });
     drag.addEventListener('click', function (e) {
       if (moved > 6) { e.preventDefault(); e.stopPropagation(); return; }
@@ -280,7 +264,6 @@
     popEl.setAttribute('role', 'dialog');
     popEl.setAttribute('aria-modal', 'true');
     popEl.setAttribute('aria-label', 'Video project');
-    popEl.setAttribute('data-lenis-prevent', '');
     popEl.innerHTML =
       '<div class="mm-pop__card">' +
       '<button type="button" class="mm-pop__close">Close ✕</button>' +
@@ -338,7 +321,6 @@
       popEl.classList.add('is-open');
       requestAnimationFrame(function () { popEl.classList.add('is-shown'); });
       body.style.overflow = 'hidden';
-      root.classList.remove('mm-cursor-on');
       $('.mm-pop__close', popEl).focus();
     };
     var closePop = function () {
@@ -398,51 +380,5 @@
         }, { once: true });
       });
     }
-  }
-
-  /* ---------- 11. Custom cursor ---------- */
-  var cursor = null, cLabel = null, hoverState = null, forced = null;
-  function paintCursor() {
-    if (!cursor) return;
-    var s = forced || hoverState;
-    cursor.className = 'mm-cursor' + (s ? ' is-' + s : '');
-    cLabel.textContent = forced === 'dragging' ? '' : ({ play: 'Play', drag: 'Drag', view: 'View' }[s] || '');
-  }
-  function cursorForce(s) { forced = s; paintCursor(); }
-  if (finePointer && !reduceMotion) {
-    cursor = document.createElement('div');
-    cursor.className = 'mm-cursor';
-    cursor.setAttribute('aria-hidden', 'true');
-    cursor.innerHTML = '<span class="mm-cursor__label"></span>';
-    cLabel = cursor.firstChild;
-    body.appendChild(cursor);
-    var tx = -100, ty = -100, cx = -100, cy = -100;
-    var anyOpen = function () {
-      return (popEl && popEl.classList.contains('is-open')) ||
-        $('#videoOverlay.is-open, #contactModal.is-open, #webPromo.is-open') !== null;
-    };
-    window.addEventListener('mousemove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      // the normal cursor comes back over pop-ups, video players and forms
-      root.classList.toggle('mm-cursor-on', !anyOpen());
-    });
-    document.addEventListener('mouseover', function (e) {
-      var t = e.target;
-      var ctx = t.closest('[data-cursor]');
-      if (ctx) hoverState = ctx.dataset.cursor;
-      else if (t.closest('.vid-card__thumb, .js-open-video, .cs-video')) hoverState = 'play';
-      else if (t.closest('.cs__visual a, .cs-mock a')) hoverState = 'view';
-      else if (t.closest('a, button, input, textarea, select, label, [role="button"]')) hoverState = 'link';
-      else hoverState = null;
-      paintCursor();
-    });
-    document.addEventListener('mouseleave', function () { cursor.classList.add('is-hidden'); });
-    document.addEventListener('mouseenter', function () { cursor.classList.remove('is-hidden'); });
-    var follow = function () {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
   }
 })();

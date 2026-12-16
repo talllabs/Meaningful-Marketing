@@ -4,14 +4,11 @@
    js/motion.js. Remove both files' tags to switch it all off.
     1 loading screen        2 hero letters rise     3 rolling text + arrows
     4 logo hover flipbook   5 full-screen menu      6 slideshow progress bars
-    7 drag gallery          8 strips + smooth scroll 9 floating navigator
-   10 video project popup  11 custom cursor
+    7 drag gallery          (8, 9 and 11 removed)
+   10 video project popup
    ===================================================== */
 
 /* Smooth scrolling (Lenis) needs native smooth scrolling off */
-html.lenis, html.lenis body { height: auto; }
-html.lenis { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
 
 .mm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -192,17 +189,6 @@ a:hover > .mm-roll .mm-arrow, button:hover > .mm-roll .mm-arrow { transform: tra
 .mm-preview { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; opacity: 0; transition: opacity .6s; z-index: 0; }
 .mm-preview.is-on { opacity: 1; }
 .vid-card__thumb > .js-open-video { position: relative; z-index: 1; }
-
-/* ---------- 11. Custom cursor ---------- */
-.mm-cursor-on, .mm-cursor-on * { cursor: none !important; }
-.mm-cursor { position: fixed; left: 0; top: 0; z-index: 30000; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--gold); pointer-events: none; display: none; place-items: center; transition: width .3s, height .3s, margin .3s, background .3s, opacity .3s; }
-.mm-cursor-on .mm-cursor { display: grid; }
-.mm-cursor__label { font: 700 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--black); opacity: 0; transition: opacity .2s; }
-.mm-cursor.is-link { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(212,160,32,.3); }
-.mm-cursor.is-play, .mm-cursor.is-drag, .mm-cursor.is-view { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
-.mm-cursor.is-play .mm-cursor__label, .mm-cursor.is-drag .mm-cursor__label, .mm-cursor.is-view .mm-cursor__label { opacity: 1; }
-.mm-cursor.is-dragging { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: var(--black); }
-.mm-cursor.is-hidden { opacity: 0; }
 
 /* ---------- Reduced motion: keep it calm ---------- */
 @media (prefers-reduced-motion: reduce) {
