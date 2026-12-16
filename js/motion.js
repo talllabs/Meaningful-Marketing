@@ -171,42 +171,37 @@
     });
   }
 
-  /* ---------- 8b. Tilted SCROLL strip under the hero ---------- */
-  var hero = $('#home');
-  if (hero && !reduceMotion) {
-    var wrap = document.createElement('div');
-    wrap.className = 'mm-strip-wrap';
-    wrap.setAttribute('aria-hidden', 'true');
-    var bits = '';
-    for (var k = 0; k < 8; k++) bits += '<span>Scroll</span><b>✦</b>';
-    wrap.innerHTML = '<div class="mm-strip"><div class="mm-strip__track">' + bits + bits + '</div></div>';
-    hero.insertAdjacentElement('afterend', wrap);
-  }
-
   /* ---------- 7. Drag gallery: case studies at a glance ---------- */
   var work = $('#work');
   var studies = $$('#work .cs[id]');
   var COLORS = ['var(--black)', 'var(--navy)', 'var(--coral)', 'var(--teal-dark)', 'var(--forest)', 'var(--navy-dark)', 'var(--amber)', 'var(--coral-dark)'];
-  var IMAGES = { cs01: 'images/bluesbackroads.png', cs06: 'images/lobiko%20case.png', cs08: 'images/lwr%20case.png' };
+  var IMAGES = {
+    cs01: 'images/bluesbackroads.png',
+    cs02: 'images/adventure-international-home-screenshot.webp',
+    cs03: 'images/ustoa1.png',
+    cs04: 'images/infinite-safari-card.webp',
+    cs05: 'images/webster-card.webp',
+    cs06: 'images/lobiko%20case.png',
+    cs07: 'images/andean%20case.png',
+    cs08: 'images/lwr%20case.png'
+  };
   if (work && studies.length > 1) {
     var items = studies.map(function (cs, i) {
-      var label = $('.cs__label', cs);
-      var title = $('.cs__title', cs);
       var client = $('.cs__client', cs);
+      var services = $$('.cs__tags span', cs).map(function (t) { return t.textContent.trim(); }).join(' · ');
       return {
         id: cs.id,
         num: String(i + 1).padStart(2, '0'),
-        label: label ? label.textContent.trim() : 'Case Study',
-        title: clean(title),
+        services: services,
         client: client ? client.textContent.trim() : '',
         img: IMAGES[cs.id],
         color: COLORS[i % COLORS.length]
       };
     });
     var cardHTML = function (it, hidden) {
-      return '<button type="button" class="mm-card" data-target="' + it.id + '"' + (hidden ? ' tabindex="-1" aria-hidden="true"' : '') + ' aria-label="' + esc(it.label + ': ' + it.title) + '">' +
+      return '<button type="button" class="mm-card" data-target="' + it.id + '"' + (hidden ? ' tabindex="-1" aria-hidden="true"' : '') + ' aria-label="' + esc(it.client + ': ' + it.services) + '">' +
         '<span class="mm-card__media" style="--c:' + it.color + '">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy" draggable="false">' : '') + '<span class="mm-card__num">' + it.num + '</span></span>' +
-        '<span class="mm-card__body"><span class="mm-card__label">' + esc(it.label) + '</span><span class="mm-card__title">' + esc(it.title) + '</span><span class="mm-card__client">' + esc(it.client) + '</span></span></button>';
+        '<span class="mm-card__body"><span class="mm-card__services">' + esc(it.services) + '</span><span class="mm-card__client">' + esc(it.client) + '</span></span></button>';
     };
     var gallery = document.createElement('div');
     gallery.className = 'mm-gallery';
@@ -274,64 +269,6 @@
     window.addEventListener('load', measure);
     measure();
     requestAnimationFrame(loop);
-  }
-
-  /* ---------- 9. Floating navigator ---------- */
-  var SECTIONS = [['services', 'Services'], ['work', 'Work'], ['about', 'About'], ['ai', 'AI'], ['videos', 'Videos'], ['testimonials', 'Kind Words']];
-  var present = SECTIONS.filter(function (s) { return document.getElementById(s[0]); });
-  var pill = null;
-  if (present.length > 2) {
-    pill = document.createElement('div');
-    pill.className = 'mm-nav-pill';
-    pill.innerHTML =
-      '<ul class="mm-nav-pill__list" id="mmNavList" hidden>' +
-      present.map(function (s) { return '<li><a href="#' + s[0] + '">' + s[1] + '</a></li>'; }).join('') +
-      '<li><a href="#contact">Contact</a></li></ul>' +
-      '<button type="button" class="mm-nav-pill__btn" aria-expanded="false" aria-controls="mmNavList">' +
-      '<span class="mm-nav-pill__dot" aria-hidden="true"></span><span class="mm-nav-pill__label"></span><span class="mm-nav-pill__plus" aria-hidden="true">+</span></button>';
-    body.appendChild(pill);
-    var pillBtn = $('.mm-nav-pill__btn', pill);
-    var pillList = $('.mm-nav-pill__list', pill);
-    var pillLabel = $('.mm-nav-pill__label', pill);
-    var setPill = function (open) {
-      pill.classList.toggle('is-open', open);
-      pillList.hidden = !open;
-      pillBtn.setAttribute('aria-expanded', String(open));
-    };
-    var setLabel = function (text) {
-      if (pillLabel.dataset.text === text) return;
-      pillLabel.dataset.text = text;
-      pillBtn.setAttribute('aria-label', 'Jump to a section. Now: ' + text);
-      pillLabel.replaceChildren(splitLetters(text, 'mm-rc'));
-      $$('a', pillList).forEach(function (a) { a.classList.toggle('is-current', a.textContent === text); });
-    };
-    setLabel('Explore');
-    $$('a', pillList).forEach(makeRoll);
-    pillBtn.addEventListener('click', function () { setPill(pillList.hidden); });
-    pillList.addEventListener('click', function (e) {
-      var a = e.target.closest('a');
-      if (!a) return;
-      setPill(false);
-      if (a.getAttribute('href') === '#contact') return; // script.js opens the contact pop-up
-      e.preventDefault();
-      scrollToEl(document.querySelector(a.getAttribute('href')));
-    });
-    document.addEventListener('click', function (e) { if (!pill.contains(e.target)) setPill(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pillList.hidden) { setPill(false); pillBtn.focus(); } });
-    if ('IntersectionObserver' in window) {
-      var secIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var s = present.filter(function (p) { return p[0] === en.target.id; })[0];
-          if (s) setLabel(s[1]);
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      present.forEach(function (s) { secIO.observe(document.getElementById(s[0])); });
-      if (hero) new IntersectionObserver(function (en) { pill.classList.toggle('is-shown', !en[0].isIntersecting); }).observe(hero);
-      else pill.classList.add('is-shown');
-    } else {
-      pill.classList.add('is-shown');
-    }
   }
 
   /* ---------- 10. Video project popup + silent hover previews ---------- */

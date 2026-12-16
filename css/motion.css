@@ -101,7 +101,8 @@ a:hover > .mm-roll .mm-arrow, button:hover > .mm-roll .mm-arrow { transform: tra
 .mm-on .mobile-menu li:nth-child(5) > a { transition-delay: .49s; }
 @media (min-width: 901px) {
   .mm-on .mobile-menu { padding-left: clamp(40px, 8vw, 140px); }
-  .mm-on .mobile-menu .mobile-nav-stamp__main { font-size: clamp(3rem, 6.5vw, 6rem); }
+  .mm-on .mobile-menu .mobile-nav-stamp__main { font-size: clamp(1.6rem, 2.6vw, 2.4rem); }
+  .mm-on .mobile-menu ul { gap: 18px; }
 }
 @media (max-width: 900px) { .mm-on .nav__burger { margin-left: 0; } }
 
@@ -131,9 +132,8 @@ a:hover > .mm-roll .mm-arrow, button:hover > .mm-roll .mm-arrow { transform: tra
 .mm-card__num { position: absolute; left: 14px; bottom: 6px; font-weight: 700; font-size: 4.2rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--white); }
 .mm-card__media img + .mm-card__num { color: var(--white); -webkit-text-stroke: 0; text-shadow: 0 2px 12px rgba(0,0,0,.5); font-size: 3rem; }
 .mm-card__body { padding: 16px 18px 18px; }
-.mm-card__label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
-.mm-card__title { display: block; font-weight: 700; font-size: 1.35rem; line-height: 1.15; text-transform: uppercase; margin: 6px 0 4px; }
-.mm-card__client { font-size: 14px; color: var(--text-muted); }
+.mm-card__services { display: block; font-weight: 700; font-size: 1rem; line-height: 1.35; margin-bottom: 6px; }
+.mm-card__client { display: block; font-size: 14px; color: var(--text-muted); }
 .mm-dragging .mm-card { transform: scale(.98); box-shadow: none; }
 
 /* ---------- 8. Tilted scroll strip ---------- */
