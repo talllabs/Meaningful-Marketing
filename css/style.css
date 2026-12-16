@@ -3357,6 +3357,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   grid-template-columns: 1.15fr 1fr;
   min-height: 340px;
 }
+/* Header with no right-hand panel (testimonials page) */
+.split-hero--solo { grid-template-columns: 1fr; }
 .split-hero__left {
   background: var(--black);
   color: var(--white);
